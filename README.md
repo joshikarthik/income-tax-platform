@@ -1,5 +1,7 @@
 # Income Tax Platform
 
+[![CI](https://github.com/joshikarthik/income-tax-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/joshikarthik/income-tax-platform/actions/workflows/ci.yml)
+
 A personal tax workbench for India: it computes income tax under the old and
 new regimes, explains every figure, and prepares a return-ready summary and a
 guided walkthrough for filing on the official portal.
