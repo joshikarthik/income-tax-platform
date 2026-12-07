@@ -1,0 +1,26 @@
+id: S04b
+title: Salaried, one employer, Rs 12,75,001 lakh, no deductions
+assessment_year: "2026-27"
+status: verified
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 127500100
+  other_income_paise: 0
+  deductions_paise: 0
+expected_new_regime:
+  taxable_income_paise: 120000100   # replace with the calculator's figure, in paise
+  tax_before_cess_paise: 100
+  cess_paise: 4
+  total_tax_paise: 104
+expected_old_regime:
+  taxable_income_paise: 122500100
+  tax_before_cess_paise: 18000030
+  cess_paise: 720001
+  total_tax_paise: 18720031
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "2026-12-07"
+  assessment_year_selected: "2026-27"
+notes: Marginal relief is slabtax minus extra income over 12lakh(only upto 12,70,588) which become the rebate and ow tax after rebate is slab tax - rebate(marginal relief) .

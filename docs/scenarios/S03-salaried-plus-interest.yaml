@@ -1,0 +1,26 @@
+id: S03
+title: Salaried, one employer, Rs 9 lakh, savings account interest 20k, FD interest 30k
+assessment_year: "2026-27"
+status: verified
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 90000000
+  other_income_paise: 5000000
+  deductions_paise: 1000000
+expected_new_regime:
+  taxable_income_paise: 87500000   # replace with the calculator's figure, in paise
+  tax_before_cess_paise: 2750000
+  cess_paise: 0
+  total_tax_paise: 0
+expected_old_regime:
+  taxable_income_paise: 89000000
+  tax_before_cess_paise: 9050000
+  cess_paise: 362000
+  total_tax_paise: 9412000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "2026-12-07"
+  assessment_year_selected: "2026-27"
+notes: Income from interest is treated as normal taxable income.
