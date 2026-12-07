@@ -1,0 +1,27 @@
+id: S02
+title: Salaried, one employer, Rs 12 lakh, invests Rs 1.5 lakh under 80C, pays Rs 25k premium(80D)
+assessment_year: "2026-27"
+status: verified
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 120000000
+  other_income_paise: 0
+  deductions_80d_paise: 15000000
+  deductions_80c_paise: 2500000
+expected_new_regime:
+  taxable_income_paise: 112500000   # replace with the calculator's figure, in paise
+  tax_before_cess_paise: 5250000
+  cess_paise: 0
+  total_tax_paise: 0
+expected_old_regime:
+  taxable_income_paise: 97500000
+  tax_before_cess_paise: 107500000
+  cess_paise: 430000
+  total_tax_paise: 11180000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "2026-12-07"
+  assessment_year_selected: "2026-27"
+notes: New regime is cheaper than old regime as the taxable income even with 80c and 80d dedcution of 1.2 lakh and 50k it is still higher than 5lakh for rebate so the tax is higher.

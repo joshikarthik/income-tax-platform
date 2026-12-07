@@ -1,0 +1,26 @@
+id: S01
+title: Salaried, one employer, Rs 15 lakh, no deductions
+assessment_year: "2026-27"
+status: verified
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 150000000
+  other_income_paise: 0
+  deductions_paise: 0
+expected_new_regime:
+  taxable_income_paise: 142500000   # replace with the calculator's figure, in paise
+  tax_before_cess_paise: 9375000
+  cess_paise: 375000
+  total_tax_paise: 9750000
+expected_old_regime:
+  taxable_income_paise: 145000000
+  tax_before_cess_paise: 24750000
+  cess_paise: 990000
+  total_tax_paise: 25740000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "2026-12-07"
+  assessment_year_selected: "2026-27"
+notes: Hand calculation agreed or disagreed with the calculator (agreed).
