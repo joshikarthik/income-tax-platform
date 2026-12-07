@@ -16,3 +16,12 @@
    Answer: Cess is 4% of tax which is actually payable. Rebate comes before cess because it reduces the amount of tax and then cess of 4% is applied to the overall tax after rebate.
 4. Which numbers would a tax program store, and which would it recompute every time?
    Answer: Store: inputs (salary, other incomes, deductions claimed, regime choice, age, TDS paid) and rules (slab bands, rates, limits, rebate amounts, standard deduction, each tagged with its year and source). Recompute every time: everything derived (income per head, GTI, taxable income, slab tax, rebate, cess, tax payable).
+
+## 2026-12-7: Phase 2 finish
+
+1. Which figure took the longest to confirm, and why?
+   Answer: Capital gains took the longest.
+2. Did the calculator ever disagree with my hand calculation? What had I got wrong?
+   Answer: No
+3. Which rule am I still unsure about?
+   Answer: None
