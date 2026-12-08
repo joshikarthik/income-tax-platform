@@ -1,27 +1,32 @@
 id: S05
-title: Salaried, one employer, Rs 10,00,000 lakh and capital gains of Rs 2,00,000
+title: Salaried, one employer, Rs 10,00,000 and capital gains of Rs 2,00,000
 assessment_year: "2026-27"
-status: verified
+status: draft
+requires_phase: 4
+
 persona:
   age_band: below_60
   residency: resident
 inputs:
   salary_gross_paise: 100000000
-  capital_gains_paise: 7500000 #gains = 75k after subtracting exempt 1.25lk (2lakh-1.25lk)
+  capital_gains_paise: 20000000
   other_income_paise: 0
-  deductions_paise: 0
 expected_new_regime:
-  taxable_income_paise: 100000000   # replace with the calculator's figure, in paise
-  tax_before_cess_paise: 937500 #slab tax for 9.25 salary 32.5k, 12.5% of 75k = 9375 - rebate (32.5k as only on salary)
+  taxable_income_paise: 100000000
+  slab_tax_paise: 3250000
+  rebate_paise: 3250000
+  tax_after_rebate_paise: 937500
   cess_paise: 37500
   total_tax_paise: 975000
 expected_old_regime:
   taxable_income_paise: 102500000
-  tax_before_cess_paise: 11187500
+  slab_tax_paise: 10250000
+  rebate_paise: 0
+  tax_after_rebate_paise: 11187500
   cess_paise: 447500
   total_tax_paise: 11635000
 oracle:
   tool: Income Tax Department income tax calculator
   date_checked: "2026-12-07"
   assessment_year_selected: "2026-27"
-notes: capital gains earned for long term is calculated at 12.5% for total gains minus exemot amount (1.25lakh)
+notes: capital gains earned for long term is calculated at 12.5% for total gains minus exempt amount (1.25lakh)

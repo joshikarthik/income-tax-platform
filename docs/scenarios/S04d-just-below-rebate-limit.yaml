@@ -1,24 +1,27 @@
-id: S04b
-title: Salaried, one employer, Rs 12,74,999 lakh, no deductions
+id: S04d
+title: Salaried, one employer, Rs 12,74,990, no deductions
 assessment_year: "2026-27"
 status: verified
 persona:
   age_band: below_60
   residency: resident
 inputs:
-  salary_gross_paise: 127499900
+  salary_gross_paise: 127499000
   other_income_paise: 0
-  deductions_paise: 0
 expected_new_regime:
-  taxable_income_paise: 119999900   # replace with the calculator's figure, in paise
-  tax_before_cess_paise: 5999900
+  taxable_income_paise: 119999000
+  slab_tax_paise: 5999900
+  rebate_paise: 5999900
+  tax_after_rebate_paise: 0
   cess_paise: 0
   total_tax_paise: 0
 expected_old_regime:
-  taxable_income_paise: 122499900
-  tax_before_cess_paise: 17999900
+  taxable_income_paise: 122499000
+  slab_tax_paise: 17999700
+  rebate_paise: 0
+  tax_after_rebate_paise: 17999700
   cess_paise: 719900
-  total_tax_paise: 18719800
+  total_tax_paise: 18719600
 oracle:
   tool: Income Tax Department income tax calculator
   date_checked: "2026-12-07"

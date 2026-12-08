@@ -8,15 +8,18 @@ persona:
 inputs:
   salary_gross_paise: 150000000
   other_income_paise: 0
-  deductions_paise: 0
 expected_new_regime:
-  taxable_income_paise: 142500000   # replace with the calculator's figure, in paise
-  tax_before_cess_paise: 9375000
+  taxable_income_paise: 142500000
+  slab_tax_paise: 9375000
+  rebate_paise: 0
+  tax_after_rebate_paise: 9375000
   cess_paise: 375000
   total_tax_paise: 9750000
 expected_old_regime:
   taxable_income_paise: 145000000
-  tax_before_cess_paise: 24750000
+  slab_tax_paise: 24750000
+  rebate_paise: 0
+  tax_after_rebate_paise: 24750000
   cess_paise: 990000
   total_tax_paise: 25740000
 oracle:
