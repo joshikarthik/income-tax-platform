@@ -2,6 +2,7 @@ id: S04d
 title: Salaried, one employer, Rs 12,74,990, no deductions
 assessment_year: "2026-27"
 status: verified
+rounding: drop_paise
 persona:
   age_band: below_60
   residency: resident

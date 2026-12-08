@@ -2,6 +2,7 @@ id: S04b
 title: Salaried, one employer, Rs 12,75,010, no deductions
 assessment_year: "2026-27"
 status: verified
+rounding: drop_paise
 persona:
   age_band: below_60
   residency: resident
@@ -13,7 +14,7 @@ expected_new_regime:
   slab_tax_paise: 6000150
   rebate_paise: 5999150
   tax_after_rebate_paise: 1000
-  cess_paise: 40
+  cess_paise: 0
   total_tax_paise: 1000
 expected_old_regime:
   taxable_income_paise: 122501000

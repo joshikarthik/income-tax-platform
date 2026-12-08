@@ -1,0 +1,39 @@
+# Rules for FY 2025-26 (AY 2026-27), Income-tax Act, 1961.
+# Resident individual below 60. Every figure is whole paise.
+assessment_year: "2026-27"
+law: "Income-tax Act, 1961"
+cess_percent: 4
+# The engine does not implement surcharge yet, so it refuses taxable income above Rs 50,00,000.
+max_supported_taxable_income_paise: 500000000
+
+regimes:
+  new:
+    standard_deduction_paise: 7500000
+    slabs:
+      - {upto_paise: 40000000, rate_percent: 0}
+      - {upto_paise: 80000000, rate_percent: 5}
+      - {upto_paise: 120000000, rate_percent: 10}
+      - {upto_paise: 160000000, rate_percent: 15}
+      - {upto_paise: 200000000, rate_percent: 20}
+      - {upto_paise: 240000000, rate_percent: 25}
+      - {upto_paise: null, rate_percent: 30}
+    rebate: {max_paise: 6000000, income_limit_paise: 120000000, marginal_relief: true}
+    deduction_caps_paise: {}
+  old:
+    standard_deduction_paise: 5000000
+    slabs:
+      - {upto_paise: 25000000, rate_percent: 0}
+      - {upto_paise: 50000000, rate_percent: 5}
+      - {upto_paise: 100000000, rate_percent: 20}
+      - {upto_paise: null, rate_percent: 30}
+    rebate: {max_paise: 1250000, income_limit_paise: 50000000, marginal_relief: false}
+    deduction_caps_paise:
+      "80C": 15000000
+      "80D": 2500000
+      "80TTA": 1000000
+
+# One entry per family of figures. Replace each link and date with the exact page in your rules notes.
+sources:
+  - {figure: "slabs, rebate, cess", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
+  - {figure: "standard deduction", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
+  - {figure: "80C, 80D, 80TTA caps", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
