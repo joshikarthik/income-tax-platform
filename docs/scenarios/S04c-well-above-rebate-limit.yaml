@@ -1,5 +1,5 @@
-id: S04b
-title: Salaried, one employer, Rs 13,00,000 lakh, no deductions
+id: S04c
+title: Salaried, one employer, Rs 13,00,000, no deductions
 assessment_year: "2026-27"
 status: verified
 persona:
@@ -8,15 +8,18 @@ persona:
 inputs:
   salary_gross_paise: 130000000
   other_income_paise: 0
-  deductions_paise: 0
 expected_new_regime:
-  taxable_income_paise: 122500000   # replace with the calculator's figure, in paise
-  tax_before_cess_paise: 2500000
+  taxable_income_paise: 122500000
+  slab_tax_paise: 6375000
+  rebate_paise: 3875000
+  tax_after_rebate_paise: 2500000
   cess_paise: 100000
   total_tax_paise: 2600000
 expected_old_regime:
   taxable_income_paise: 125000000
-  tax_before_cess_paise: 18750000
+  slab_tax_paise: 18750000
+  rebate_paise: 0
+  tax_after_rebate_paise: 18750000
   cess_paise: 750000
   total_tax_paise: 19500000
 oracle:

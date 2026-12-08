@@ -8,19 +8,22 @@ persona:
 inputs:
   salary_gross_paise: 127500000
   other_income_paise: 0
-  deductions_paise: 0
 expected_new_regime:
-  taxable_income_paise: 120000000   # replace with the calculator's figure, in paise
-  tax_before_cess_paise: 6000000
+  taxable_income_paise: 120000000
+  slab_tax_paise: 6000000
+  rebate_paise: 6000000
+  tax_after_rebate_paise: 0
   cess_paise: 0
   total_tax_paise: 0
 expected_old_regime:
   taxable_income_paise: 122500000
-  tax_before_cess_paise: 18000000
+  slab_tax_paise: 18000000
+  rebate_paise: 0
+  tax_after_rebate_paise: 18000000
   cess_paise: 720000
   total_tax_paise: 18720000
 oracle:
   tool: Income Tax Department income tax calculator
   date_checked: "2026-12-07"
   assessment_year_selected: "2026-27"
-notes: Hand calculation agreed or disagreed with the calculator (agreed).
+notes: taxable income is exactly Rs 12 lakh, so the rebate covers the whole slab tax
