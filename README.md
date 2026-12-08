@@ -2,6 +2,27 @@
 
 [![CI](https://github.com/joshikarthik/income-tax-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/joshikarthik/income-tax-platform/actions/workflows/ci.yml)
 
+## Status
+
+Engine version 0 is working: salary and other income, deductions 80C, 80D and 80TTA, both tax regimes, rebate with marginal relief, cess, and a step-by-step explanation of every figure. Scenarios verified against the official calculator are the tests.
+
+## Try the engine
+
+From the `engine` folder:
+
+    uv sync
+    uv run pytest
+    uv run python -m taxengine ../docs/scenarios/S01-salaried-15-lakh.yaml
+
+The last command prints the explanation for a scenario and says which regime is cheaper.
+
+## How it is built
+
+- Rules are data, in `rules/`, with a source link and date for every figure.
+- Money is whole paise; no floating point.
+- Every scenario in `docs/scenarios` is checked against the engine in CI.
+- Decisions are recorded in `docs/adr`.
+
 A personal tax workbench for India: it computes income tax under the old and
 new regimes, explains every figure, and prepares a return-ready summary and a
 guided walkthrough for filing on the official portal.
