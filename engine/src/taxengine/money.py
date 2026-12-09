@@ -46,6 +46,13 @@ def percent_of(paise: int, percent: int) -> int:
     return (paise * percent * 2 + 100) // 200
 
 
+def basis_points_of(paise: int, basis_points: int) -> int:
+    """Return paise * basis_points / 10,000, rounded half up. 100 basis points = 1%."""
+    if paise < 0:
+        raise ValueError("amount must not be negative")
+    return (paise * basis_points * 2 + 10_000) // 20_000
+
+
 def round_to_nearest(paise: int, step_paise: int) -> int:
     """Round to the nearest multiple of step_paise, halves rounding up."""
     if paise < 0 or step_paise <= 0:

@@ -1,0 +1,31 @@
+id: S07
+title: Salaried Rs 10 lakh with Rs 1 lakh short-term gain on listed shares
+assessment_year: "2026-27"
+status: draft
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 100000000
+  stcg_equity_paise: 10000000
+expected_new_regime:
+  taxable_income_paise: 102500000
+  slab_tax_paise: 3250000
+  special_rate_tax_paise: 2000000
+  rebate_paise: 3250000
+  tax_after_rebate_paise: 2000000
+  cess_paise: 80000
+  total_tax_paise: 2080000
+expected_old_regime:
+  taxable_income_paise: 105000000
+  slab_tax_paise: 10250000
+  special_rate_tax_paise: 2000000
+  rebate_paise: 0
+  tax_after_rebate_paise: 12250000
+  cess_paise: 490000
+  total_tax_paise: 12740000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "TO BE FILLED"
+  assessment_year_selected: "2026-27"
+notes: Draft. Compare with the calculator and edit any figure that differs.

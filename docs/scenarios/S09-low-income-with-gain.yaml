@@ -1,0 +1,31 @@
+id: S09
+title: Salaried Rs 5 lakh with Rs 1.5 lakh long-term gain (does the old-regime rebate cover it)
+assessment_year: "2026-27"
+status: draft
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 50000000
+  ltcg_equity_paise: 15000000
+expected_new_regime:
+  taxable_income_paise: 45000000
+  slab_tax_paise: 125000
+  special_rate_tax_paise: 312500
+  rebate_paise: 125000
+  tax_after_rebate_paise: 312500
+  cess_paise: 12500
+  total_tax_paise: 325000
+expected_old_regime:
+  taxable_income_paise: 47500000
+  slab_tax_paise: 1000000
+  special_rate_tax_paise: 312500
+  rebate_paise: 1250000
+  tax_after_rebate_paise: 62500
+  cess_paise: 2500
+  total_tax_paise: 65000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "TO BE FILLED"
+  assessment_year_selected: "2026-27"
+notes: Draft. The old regime total (Rs 650 versus Rs 3,250) decides whether the rebate covers gains tax.
