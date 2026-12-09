@@ -26,6 +26,14 @@ class Rebate:
     max_paise: int
     income_limit_paise: int
     marginal_relief: bool
+    applies_to_special_rate_tax: bool
+
+
+@dataclass(frozen=True, slots=True)
+class CapitalGainsRules:
+    stcg_equity_rate_basis_points: int
+    ltcg_equity_rate_basis_points: int
+    ltcg_equity_exemption_paise: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +42,7 @@ class RegimeRules:
     slabs: tuple[Slab, ...]
     rebate: Rebate
     deduction_caps_paise: dict[str, int]
+    employer_nps_percent_of_basic: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,10 +50,12 @@ class RuleSet:
     assessment_year: str
     cess_percent: int
     max_supported_taxable_income_paise: int
+    capital_gains: CapitalGainsRules
     regimes: dict[str, RegimeRules]
 
     def known_sections(self) -> set[str]:
-        sections: set[str] = set()
+        # 80CCD2 (employer NPS) is a percentage of basic salary, not a fixed cap.
+        sections: set[str] = {"80CCD2"}
         for regime in self.regimes.values():
             sections.update(regime.deduction_caps_paise)
         return sections
@@ -71,6 +82,12 @@ def _paise(value: Any, where: str) -> int:
 def _percent(value: Any, where: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 100:
         raise RulesError(f"{where}: expected a whole percentage from 0 to 100")
+    return value
+
+
+def _basis_points(value: Any, where: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 10_000:
+        raise RulesError(f"{where}: expected whole basis points from 0 to 10000")
     return value
 
 
@@ -103,13 +120,22 @@ def _regime(value: Any, where: str) -> RegimeRules:
     data = _mapping(
         value,
         where,
-        {"standard_deduction_paise", "slabs", "rebate", "deduction_caps_paise"},
+        {
+            "standard_deduction_paise",
+            "slabs",
+            "rebate",
+            "deduction_caps_paise",
+            "employer_nps_percent_of_basic",
+        },
     )
     rebate = _mapping(
-        data["rebate"], f"{where}.rebate", {"max_paise", "income_limit_paise", "marginal_relief"}
+        data["rebate"],
+        f"{where}.rebate",
+        {"max_paise", "income_limit_paise", "marginal_relief", "applies_to_special_rate_tax"},
     )
-    if not isinstance(rebate["marginal_relief"], bool):
-        raise RulesError(f"{where}.rebate.marginal_relief: expected true or false")
+    for flag in ("marginal_relief", "applies_to_special_rate_tax"):
+        if not isinstance(rebate[flag], bool):
+            raise RulesError(f"{where}.rebate.{flag}: expected true or false")
     caps_raw = data["deduction_caps_paise"]
     if not isinstance(caps_raw, dict):
         raise RulesError(f"{where}.deduction_caps_paise: expected a mapping")
@@ -128,8 +154,35 @@ def _regime(value: Any, where: str) -> RegimeRules:
                 rebate["income_limit_paise"], f"{where}.rebate.income_limit_paise"
             ),
             marginal_relief=rebate["marginal_relief"],
+            applies_to_special_rate_tax=rebate["applies_to_special_rate_tax"],
         ),
         deduction_caps_paise=caps,
+        employer_nps_percent_of_basic=_percent(
+            data["employer_nps_percent_of_basic"], f"{where}.employer_nps_percent_of_basic"
+        ),
+    )
+
+
+def _capital_gains(value: Any) -> CapitalGainsRules:
+    data = _mapping(
+        value,
+        "capital_gains",
+        {
+            "stcg_equity_rate_basis_points",
+            "ltcg_equity_rate_basis_points",
+            "ltcg_equity_exemption_paise",
+        },
+    )
+    return CapitalGainsRules(
+        stcg_equity_rate_basis_points=_basis_points(
+            data["stcg_equity_rate_basis_points"], "capital_gains.stcg_equity_rate_basis_points"
+        ),
+        ltcg_equity_rate_basis_points=_basis_points(
+            data["ltcg_equity_rate_basis_points"], "capital_gains.ltcg_equity_rate_basis_points"
+        ),
+        ltcg_equity_exemption_paise=_paise(
+            data["ltcg_equity_exemption_paise"], "capital_gains.ltcg_equity_exemption_paise"
+        ),
     )
 
 
@@ -155,6 +208,7 @@ def load_rules(path: Path) -> RuleSet:
             "law",
             "cess_percent",
             "max_supported_taxable_income_paise",
+            "capital_gains",
             "regimes",
             "sources",
         },
@@ -167,6 +221,7 @@ def load_rules(path: Path) -> RuleSet:
         max_supported_taxable_income_paise=_paise(
             data["max_supported_taxable_income_paise"], "max_supported_taxable_income_paise"
         ),
+        capital_gains=_capital_gains(data["capital_gains"]),
         regimes={
             "new": _regime(regimes_raw["new"], "regimes.new"),
             "old": _regime(regimes_raw["old"], "regimes.old"),

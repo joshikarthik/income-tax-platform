@@ -15,7 +15,7 @@ def test_real_rules_file_loads() -> None:
     assert rules.cess_percent == 4
     assert rules.regimes["new"].standard_deduction_paise == 7_500_000
     assert rules.regimes["old"].slabs[-1].upto_paise is None
-    assert rules.known_sections() == {"80C", "80D", "80TTA"}
+    assert rules.known_sections() == {"80C", "80D", "80TTA", "80CCD2"}
 
 
 def _write_variant(tmp_path: Path, change: str) -> Path:
@@ -28,6 +28,12 @@ def _write_variant(tmp_path: Path, change: str) -> Path:
         data["regimes"]["new"]["slabs"][2]["upto_paise"] = 1
     elif change == "float_money":
         data["regimes"]["new"]["standard_deduction_paise"] = 75000.5
+    elif change == "missing_capital_gains":
+        del data["capital_gains"]
+    elif change == "gains_rate_above_100_percent":
+        data["capital_gains"]["ltcg_equity_rate_basis_points"] = 10_001
+    elif change == "rebate_flag_not_true_or_false":
+        data["regimes"]["old"]["rebate"]["applies_to_special_rate_tax"] = "yes"
     elif change == "missing_cess":
         del data["cess_percent"]
     path = tmp_path / "rules.yaml"
@@ -36,7 +42,17 @@ def _write_variant(tmp_path: Path, change: str) -> Path:
 
 
 @pytest.mark.parametrize(
-    "change", ["no_sources", "placeholder_link", "descending_slabs", "float_money", "missing_cess"]
+    "change",
+    [
+        "no_sources",
+        "placeholder_link",
+        "descending_slabs",
+        "float_money",
+        "missing_cess",
+        "missing_capital_gains",
+        "gains_rate_above_100_percent",
+        "rebate_flag_not_true_or_false",
+    ],
 )
 def test_bad_rules_files_are_rejected(tmp_path: Path, change: str) -> None:
     with pytest.raises(RulesError):

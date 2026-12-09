@@ -18,6 +18,23 @@ EXPECTED_FIELDS = (
     "cess_paise",
     "total_tax_paise",
 )
+# Fields a scenario may also state. A scenario that lists one of these is checked on it too.
+OPTIONAL_FIELDS = (
+    "special_rate_tax_paise",
+    "taxes_paid_paise",
+    "payable_paise",
+    "refund_paise",
+)
+ROUNDED_FIELDS = ("cess_paise", "total_tax_paise", "payable_paise", "refund_paise")
+SIMPLE_INPUTS = {
+    "salary_gross_paise": "salary_gross_paise",
+    "other_income_paise": "other_income_paise",
+    "basic_salary_paise": "basic_salary_paise",
+    "stcg_equity_paise": "stcg_equity_paise",
+    "ltcg_equity_paise": "ltcg_equity_paise",
+    "tds_paise": "tds_paise",
+    "advance_tax_paise": "advance_tax_paise",
+}
 TOP_LEVEL_KEYS = {
     "id",
     "title",
@@ -57,21 +74,18 @@ def _whole_paise(value: Any, where: str) -> int:
 def _parse_inputs(raw: Any) -> TaxpayerInputs:
     if not isinstance(raw, dict):
         raise ScenarioError("inputs: expected a mapping")
-    salary = 0
-    other = 0
+    simple: dict[str, int] = {}
     deductions: dict[str, int] = {}
     for key, value in raw.items():
         where = f"inputs.{key}"
         match = DEDUCTION_KEY.match(str(key))
-        if key == "salary_gross_paise":
-            salary = _whole_paise(value, where)
-        elif key == "other_income_paise":
-            other = _whole_paise(value, where)
+        if key in SIMPLE_INPUTS:
+            simple[SIMPLE_INPUTS[key]] = _whole_paise(value, where)
         elif match:
             deductions[match.group(1).upper()] = _whole_paise(value, where)
         else:
             raise ScenarioError(f"{where}: this engine version does not understand this input")
-    return TaxpayerInputs(salary, other, deductions)
+    return TaxpayerInputs(deductions_paise=deductions, **simple)
 
 
 def scenario_phase(path: Path) -> int:
@@ -99,17 +113,21 @@ def load_scenario(path: Path) -> Scenario:
     expected: dict[str, dict[str, int]] = {}
     for regime, key in (("new", "expected_new_regime"), ("old", "expected_old_regime")):
         block = raw.get(key)
-        if not isinstance(block, dict) or set(block) != set(EXPECTED_FIELDS):
-            raise ScenarioError(f"{path.name}: {key} must have exactly {list(EXPECTED_FIELDS)}")
-        expected[regime] = {f: _whole_paise(block[f], f"{key}.{f}") for f in EXPECTED_FIELDS}
+        required = set(EXPECTED_FIELDS)
+        if not isinstance(block, dict) or not required <= set(block):
+            raise ScenarioError(f"{path.name}: {key} must have at least {list(EXPECTED_FIELDS)}")
+        unknown = set(block) - required - set(OPTIONAL_FIELDS)
+        if unknown:
+            raise ScenarioError(f"{path.name}: {key} has unknown fields {sorted(unknown)}")
+        expected[regime] = {f: _whole_paise(v, f"{key}.{f}") for f, v in block.items()}
     return Scenario(str(raw["id"]), int(requires_phase), rounding, inputs, expected)
 
 
 def _actual(result: RegimeResult, rounding: str) -> dict[str, int]:
-    values = {field: getattr(result, field) for field in EXPECTED_FIELDS}
+    values = {field: getattr(result, field) for field in (*EXPECTED_FIELDS, *OPTIONAL_FIELDS)}
     if rounding == "drop_paise":
-        # The official calculator shows cess and total tax with the paise dropped.
-        for field in ("cess_paise", "total_tax_paise"):
+        # The official calculator shows these with the paise dropped.
+        for field in ROUNDED_FIELDS:
             values[field] = values[field] // 100 * 100
     return values
 
@@ -120,8 +138,7 @@ def run_scenario(scenario: Scenario, rules: RuleSet) -> list[str]:
     for regime in ("new", "old"):
         result = compute_regime(scenario.inputs, rules, regime)
         actual = _actual(result, scenario.rounding)
-        for field in EXPECTED_FIELDS:
-            want = scenario.expected[regime][field]
+        for field, want in scenario.expected[regime].items():
             if actual[field] != want:
                 got = actual[field]
                 problems.append(f"{scenario.id} {regime} {field}: expected {want}, got {got}")

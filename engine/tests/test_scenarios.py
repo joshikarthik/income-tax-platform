@@ -17,7 +17,7 @@ def test_scenarios_were_found() -> None:
 @pytest.mark.parametrize("path", SCENARIO_FILES, ids=lambda p: p.stem)
 def test_scenario(path: Path, request: pytest.FixtureRequest) -> None:
     phase = scenario_phase(path)
-    if phase > 3:
+    if phase > 4:
         request.applymarker(pytest.mark.xfail(strict=True, reason=f"needs engine phase {phase}"))
     scenario = load_scenario(path)
     assert run_scenario(scenario, RULES) == []
