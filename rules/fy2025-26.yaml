@@ -6,6 +6,13 @@ cess_percent: 4
 # The engine does not implement surcharge yet, so it refuses taxable income above Rs 50,00,000.
 max_supported_taxable_income_paise: 500000000
 
+# Listed equity shares and equity mutual funds (sections 111A and 112A).
+# 100 basis points = 1%, so 2000 = 20% and 1250 = 12.5%.
+capital_gains:
+  stcg_equity_rate_basis_points: 2000
+  ltcg_equity_rate_basis_points: 1250
+  ltcg_equity_exemption_paise: 12500000
+
 regimes:
   new:
     standard_deduction_paise: 7500000
@@ -17,8 +24,9 @@ regimes:
       - {upto_paise: 200000000, rate_percent: 20}
       - {upto_paise: 240000000, rate_percent: 25}
       - {upto_paise: null, rate_percent: 30}
-    rebate: {max_paise: 6000000, income_limit_paise: 120000000, marginal_relief: true}
+    rebate: {max_paise: 6000000, income_limit_paise: 120000000, marginal_relief: true, applies_to_special_rate_tax: false}
     deduction_caps_paise: {}
+    employer_nps_percent_of_basic: 14
   old:
     standard_deduction_paise: 5000000
     slabs:
@@ -26,14 +34,17 @@ regimes:
       - {upto_paise: 50000000, rate_percent: 5}
       - {upto_paise: 100000000, rate_percent: 20}
       - {upto_paise: null, rate_percent: 30}
-    rebate: {max_paise: 1250000, income_limit_paise: 50000000, marginal_relief: false}
+    rebate: {max_paise: 1250000, income_limit_paise: 50000000, marginal_relief: false, applies_to_special_rate_tax: true}
     deduction_caps_paise:
       "80C": 15000000
       "80D": 2500000
       "80TTA": 1000000
+    employer_nps_percent_of_basic: 10
 
-# One entry per family of figures. Replace each link and date with the exact page in your rules notes.
+# One entry per figure family. Replace each link and date with what is in your own rules notes.
 sources:
   - {figure: "slabs, rebate, cess", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
   - {figure: "standard deduction", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
+  - {figure: "capital gains rates and Rs 1,25,000 exemption", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-08"}
+  - {figure: "employer NPS 80CCD(2) limits", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-08"}
   - {figure: "80C, 80D, 80TTA caps", link: "https://www.incometaxindia.gov.in/", date_read: "2026-12-06"}
