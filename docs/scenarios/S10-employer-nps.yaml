@@ -1,0 +1,30 @@
+id: S10
+title: Salaried Rs 15 lakh, basic Rs 8 lakh, Rs 1.5 lakh claimed as employer NPS
+assessment_year: "2026-27"
+status: draft
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 150000000
+  basic_salary_paise: 80000000
+  deductions_80ccd2_paise: 15000000
+expected_new_regime:
+  taxable_income_paise: 131300000
+  slab_tax_paise: 7695000
+  rebate_paise: 0
+  tax_after_rebate_paise: 7695000
+  cess_paise: 307800
+  total_tax_paise: 8002800
+expected_old_regime:
+  taxable_income_paise: 137000000
+  slab_tax_paise: 22350000
+  rebate_paise: 0
+  tax_after_rebate_paise: 22350000
+  cess_paise: 894000
+  total_tax_paise: 23244000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "TO BE FILLED"
+  assessment_year_selected: "2026-27"
+notes: Draft. Employer NPS is capped at 14 percent of basic in the new regime and 10 percent in the old.

@@ -1,0 +1,31 @@
+id: S08
+title: Salaried Rs 10 lakh with Rs 1 lakh long-term gain, inside the exemption
+assessment_year: "2026-27"
+status: draft
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 100000000
+  ltcg_equity_paise: 10000000
+expected_new_regime:
+  taxable_income_paise: 92500000
+  slab_tax_paise: 3250000
+  special_rate_tax_paise: 0
+  rebate_paise: 3250000
+  tax_after_rebate_paise: 0
+  cess_paise: 0
+  total_tax_paise: 0
+expected_old_regime:
+  taxable_income_paise: 95000000
+  slab_tax_paise: 10250000
+  special_rate_tax_paise: 0
+  rebate_paise: 0
+  tax_after_rebate_paise: 10250000
+  cess_paise: 410000
+  total_tax_paise: 10660000
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "TO BE FILLED"
+  assessment_year_selected: "2026-27"
+notes: Draft. Compare with the calculator and edit any figure that differs.

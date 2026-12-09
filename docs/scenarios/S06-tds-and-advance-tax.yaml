@@ -1,0 +1,36 @@
+id: S06
+title: Salaried Rs 15 lakh with TDS and advance tax already paid
+assessment_year: "2026-27"
+status: draft
+persona:
+  age_band: below_60
+  residency: resident
+inputs:
+  salary_gross_paise: 150000000
+  tds_paise: 8000000
+  advance_tax_paise: 1000000
+expected_new_regime:
+  taxable_income_paise: 142500000
+  slab_tax_paise: 9375000
+  rebate_paise: 0
+  tax_after_rebate_paise: 9375000
+  cess_paise: 375000
+  total_tax_paise: 9750000
+  taxes_paid_paise: 9000000
+  payable_paise: 750000
+  refund_paise: 0
+expected_old_regime:
+  taxable_income_paise: 145000000
+  slab_tax_paise: 24750000
+  rebate_paise: 0
+  tax_after_rebate_paise: 24750000
+  cess_paise: 990000
+  total_tax_paise: 25740000
+  taxes_paid_paise: 9000000
+  payable_paise: 16740000
+  refund_paise: 0
+oracle:
+  tool: Income Tax Department income tax calculator
+  date_checked: "TO BE FILLED"
+  assessment_year_selected: "2026-27"
+notes: Draft. Compare with the calculator and edit any figure that differs.

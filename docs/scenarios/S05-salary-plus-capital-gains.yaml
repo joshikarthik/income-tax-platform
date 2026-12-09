@@ -1,19 +1,17 @@
 id: S05
-title: Salaried, one employer, Rs 10,00,000 and capital gains of Rs 2,00,000
+title: Salaried Rs 10 lakh with Rs 2 lakh long-term gain on listed shares
 assessment_year: "2026-27"
 status: draft
-requires_phase: 4
-
 persona:
   age_band: below_60
   residency: resident
 inputs:
   salary_gross_paise: 100000000
-  capital_gains_paise: 20000000
-  other_income_paise: 0
+  ltcg_equity_paise: 20000000
 expected_new_regime:
   taxable_income_paise: 100000000
   slab_tax_paise: 3250000
+  special_rate_tax_paise: 937500
   rebate_paise: 3250000
   tax_after_rebate_paise: 937500
   cess_paise: 37500
@@ -21,12 +19,13 @@ expected_new_regime:
 expected_old_regime:
   taxable_income_paise: 102500000
   slab_tax_paise: 10250000
+  special_rate_tax_paise: 937500
   rebate_paise: 0
   tax_after_rebate_paise: 11187500
   cess_paise: 447500
   total_tax_paise: 11635000
 oracle:
   tool: Income Tax Department income tax calculator
-  date_checked: "2026-12-07"
+  date_checked: "TO BE FILLED"
   assessment_year_selected: "2026-27"
-notes: capital gains earned for long term is calculated at 12.5% for total gains minus exempt amount (1.25lakh)
+notes: Draft. Compare with the calculator and edit any figure that differs. Calculator does not apply the Rs 1,25,000 exemption, so the calculator was given gain minus 1,25,000. The engine and this file use the gross gain.
