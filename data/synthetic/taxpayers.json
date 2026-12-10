@@ -1,0 +1,872 @@
+[
+  {
+    "id": "demo-001",
+    "profile": {
+      "displayName": "Demo Taxpayer 001",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 135000000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 54000000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 6200000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 6950000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 800000,
+        "label": "Section 80D",
+        "section": "80D"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-001-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "9db2d60768aa0034f4dca92161605f9863e0618f48b61d6841f11aa3d5f74551",
+        "status": "pending"
+      },
+      {
+        "id": "demo-001-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "f0f4fe29f512f078abc1bd2369c4a6f29b3b2e31ed77783205cde0c7270bd5aa",
+        "status": "pending"
+      },
+      {
+        "id": "demo-001-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "df0f67814f7fda4c291d3ebe4fe230b4d6bb66b6c23c542c3deb64053f7bb419",
+        "status": "pending"
+      },
+      {
+        "id": "demo-001-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "9dcab9731ece0e8903b13019ff447555b7c5b370e31781b3670908a4c5cedee2",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-002",
+    "profile": {
+      "displayName": "Demo Taxpayer 002",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 118400000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 47360000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 2700000,
+        "label": "Section 80C",
+        "section": "80C"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1800000,
+        "label": "Section 80D",
+        "section": "80D"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-002-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "87e86da5e4afcfcf113e6301283dd5256a3bf4712f00d82e43b6b6ba034f62dc",
+        "status": "pending"
+      },
+      {
+        "id": "demo-002-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "d04c0b63f9dc281d8759f3b5967952e424aeab20efd95b90ed6ed9a1adc30b94",
+        "status": "pending"
+      },
+      {
+        "id": "demo-002-investment_proof",
+        "kind": "investment_proof",
+        "fy": "2025-26",
+        "fileName": "synthetic-investment_proof.pdf",
+        "sizeBytes": 39,
+        "sha256": "99039d2200bdcf334b601703e4114c3bea27becaac90c4bb092d263403b5e373",
+        "status": "pending"
+      },
+      {
+        "id": "demo-002-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "62a4ffd6778e8a39227a843bee876ffaba1215642adb347a008a38ab4a80c401",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-003",
+    "profile": {
+      "displayName": "Demo Taxpayer 003",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 322100000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 128840000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 35310000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 12884000,
+        "label": "Section 80CCD2",
+        "section": "80CCD2"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 500000,
+        "label": "Section 80D",
+        "section": "80D"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-003-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "c280f00f7f3b5b40bbfc0951eea4fc58ed88effb801688f6636671a2b5cc6e6f",
+        "status": "pending"
+      },
+      {
+        "id": "demo-003-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "30226966238c23b81a04bdb2f71e10e57307705ac8050e1cd8996eb677af823d",
+        "status": "pending"
+      },
+      {
+        "id": "demo-003-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "f296d7220a01fcf50c6b3c1aeb2ea19610a7067b5e8ad05a581030c9a36b2268",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-004",
+    "profile": {
+      "displayName": "Demo Taxpayer 004",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 236100000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 94440000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 23710000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 500000,
+        "label": "Section 80D",
+        "section": "80D"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-004-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "36c315fb13f8863cd664a404233efa02cee73c1195a3d4b89932b6c6063ffa9a",
+        "status": "pending"
+      },
+      {
+        "id": "demo-004-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "e2895365a6759a21c9d1c9d64f3435a644c376755064923b96f8894fb358f334",
+        "status": "pending"
+      },
+      {
+        "id": "demo-004-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "38edaa59e6bfaebdc1b5b40f5e5322a1e9ce46d5dc0933152be77207a1d7368b",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-005",
+    "profile": {
+      "displayName": "Demo Taxpayer 005",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 221500000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 88600000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 4200000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 17650000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 8860000,
+        "label": "Section 80CCD2",
+        "section": "80CCD2"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-005-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "a4b463da7721654cd6a9ba5d3e7c8530d9d32defcfeecac89f38b1779aa1e96a",
+        "status": "pending"
+      },
+      {
+        "id": "demo-005-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "8b4d5501de4d1fb1c178a8529cc98ebe1dd86a76b60df128c082511581a657e8",
+        "status": "pending"
+      },
+      {
+        "id": "demo-005-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "5b299f4f6a57755bae4c1bd0ecd466742d83f9035afe5c06bc2e8f15344d3f09",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-006",
+    "profile": {
+      "displayName": "Demo Taxpayer 006",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 156100000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 62440000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 6900000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "stcg_equity",
+        "amountPaise": 16500000,
+        "label": "Short-term gain, listed equity"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 16270000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 5000000,
+        "label": "Section 80C",
+        "section": "80C"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 2100000,
+        "label": "Section 80D",
+        "section": "80D"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-006-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "8ed312b67e22122b5e2a82b406c316da045082dbf377070df26aafbfe6ea1bba",
+        "status": "pending"
+      },
+      {
+        "id": "demo-006-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "b7f3baf007cf67341516ea50e771dc60270106694a9797ba28f55fd2ae3106ce",
+        "status": "pending"
+      },
+      {
+        "id": "demo-006-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "a5e3d792c2f7371d75ab3e29dd0c8d3e1bb9776f777a68ee8f1e26527a58e929",
+        "status": "pending"
+      },
+      {
+        "id": "demo-006-investment_proof",
+        "kind": "investment_proof",
+        "fy": "2025-26",
+        "fileName": "synthetic-investment_proof.pdf",
+        "sizeBytes": 39,
+        "sha256": "7570b479d5101ba043016c50deb99d74a0013455da90fad4cecb10b4f7c010a8",
+        "status": "pending"
+      },
+      {
+        "id": "demo-006-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "f238970ab30050dc056cacc2a7cb43aeeb8f6a72ab632bd7bcff9ba4b72aa687",
+        "status": "pending"
+      },
+      {
+        "id": "demo-006-capital_gains_statement",
+        "kind": "capital_gains_statement",
+        "fy": "2025-26",
+        "fileName": "synthetic-capital_gains_statement.pdf",
+        "sizeBytes": 46,
+        "sha256": "65679bccae130b22fa5f1a7690b0b7c8a087a72a67132c02c947b6e91d56b487",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-007",
+    "profile": {
+      "displayName": "Demo Taxpayer 007",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 284500000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 113800000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 5800000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "stcg_equity",
+        "amountPaise": 19700000,
+        "label": "Short-term gain, listed equity"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 45240000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 2800000,
+        "label": "Section 80C",
+        "section": "80C"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1200000,
+        "label": "Section 80D",
+        "section": "80D"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-007-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "39b2f8ef104dd9b68a109cfc1980ce72575458e769fc5b93e77b40b674bff80e",
+        "status": "pending"
+      },
+      {
+        "id": "demo-007-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "b1c82a6189f6e4c15dfafb9196be3d099f3a5452986c9b2025495a291da5cdcd",
+        "status": "pending"
+      },
+      {
+        "id": "demo-007-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "64706f4e0cb612dadf0df274348dcf5dfc432b6053956b0596c4b9130954c3bc",
+        "status": "pending"
+      },
+      {
+        "id": "demo-007-investment_proof",
+        "kind": "investment_proof",
+        "fy": "2025-26",
+        "fileName": "synthetic-investment_proof.pdf",
+        "sizeBytes": 39,
+        "sha256": "3150a20e3bcc002343648fab1e6bbc97d2015f5cbb67d0f91879ec054b02a1c7",
+        "status": "pending"
+      },
+      {
+        "id": "demo-007-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "1dc37d9faaecd24b23fec99456be36f1e60a14f7abca1346b877e6521ac38d0a",
+        "status": "pending"
+      },
+      {
+        "id": "demo-007-capital_gains_statement",
+        "kind": "capital_gains_statement",
+        "fy": "2025-26",
+        "fileName": "synthetic-capital_gains_statement.pdf",
+        "sizeBytes": 46,
+        "sha256": "167c1ff09e1cece51ac8c6a68741163181cb8eeb374fbc314e066a95b2f61b50",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-008",
+    "profile": {
+      "displayName": "Demo Taxpayer 008",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 115400000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 46160000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 15000000,
+        "label": "Section 80C",
+        "section": "80C"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-008-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "d4fb2ee1bbc930c09060584d5af2a30b3733b0d325d3e9c6060eb93d216f28a9",
+        "status": "pending"
+      },
+      {
+        "id": "demo-008-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "9d832d39dbb83f19f08f35fc97b836dfc15ad359cdc8644f995ee2f09a825453",
+        "status": "pending"
+      },
+      {
+        "id": "demo-008-investment_proof",
+        "kind": "investment_proof",
+        "fy": "2025-26",
+        "fileName": "synthetic-investment_proof.pdf",
+        "sizeBytes": 39,
+        "sha256": "34c7b1bac45069efe830d9a4f5e69fa6afcbd97bc473b83908430d50d24a4386",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-009",
+    "profile": {
+      "displayName": "Demo Taxpayer 009",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 92100000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 36840000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 8700000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "stcg_equity",
+        "amountPaise": 26700000,
+        "label": "Short-term gain, listed equity"
+      },
+      {
+        "kind": "ltcg_equity",
+        "amountPaise": 5600000,
+        "label": "Long-term gain, listed equity"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 4550000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 3100000,
+        "label": "Section 80C",
+        "section": "80C"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 3684000,
+        "label": "Section 80CCD2",
+        "section": "80CCD2"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 2400000,
+        "label": "Section 80D",
+        "section": "80D"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-009-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "00f7bfc947559b5d70e7e5ee406da9a18e0ec40323c1efbc864d837b07a8a5e6",
+        "status": "pending"
+      },
+      {
+        "id": "demo-009-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "08d6cc8e51ad908a0da77b511bb2657fe56d1a59198f83fc4c84e7c618cbe16c",
+        "status": "pending"
+      },
+      {
+        "id": "demo-009-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "653ab8aa77b32edd206df021d355019371693aea92ed44480d8c00ad6fe1743c",
+        "status": "pending"
+      },
+      {
+        "id": "demo-009-investment_proof",
+        "kind": "investment_proof",
+        "fy": "2025-26",
+        "fileName": "synthetic-investment_proof.pdf",
+        "sizeBytes": 39,
+        "sha256": "aa44159a2bfa97776e6d77c888c7c2196811d32c710e5ecb2cbb9da6d46a5807",
+        "status": "pending"
+      },
+      {
+        "id": "demo-009-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "df6cd0c46395f072d4e196633b789589691d4bb2548f2cec5001e05191898406",
+        "status": "pending"
+      },
+      {
+        "id": "demo-009-capital_gains_statement",
+        "kind": "capital_gains_statement",
+        "fy": "2025-26",
+        "fileName": "synthetic-capital_gains_statement.pdf",
+        "sizeBytes": 46,
+        "sha256": "4bc30df746f3b83e6e7b198c4899c38daf5b679353c4653ce85f1bde87e6d784",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "demo-010",
+    "profile": {
+      "displayName": "Demo Taxpayer 010",
+      "residency": "resident",
+      "ageBand": "below_60"
+    },
+    "year": {
+      "fy": "2025-26",
+      "assessmentYear": "2026-27",
+      "status": "draft"
+    },
+    "entries": [
+      {
+        "kind": "salary",
+        "amountPaise": 301000000,
+        "label": "Gross salary"
+      },
+      {
+        "kind": "basic_salary",
+        "amountPaise": 120400000,
+        "label": "Basic salary"
+      },
+      {
+        "kind": "other_income",
+        "amountPaise": 7800000,
+        "label": "Bank interest"
+      },
+      {
+        "kind": "tds",
+        "amountPaise": 52840000,
+        "label": "Tax deducted at source"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 2100000,
+        "label": "Section 80D",
+        "section": "80D"
+      },
+      {
+        "kind": "deduction",
+        "amountPaise": 1000000,
+        "label": "Section 80TTA",
+        "section": "80TTA"
+      }
+    ],
+    "documents": [
+      {
+        "id": "demo-010-salary_slip",
+        "kind": "salary_slip",
+        "fy": "2025-26",
+        "fileName": "synthetic-salary_slip.pdf",
+        "sizeBytes": 34,
+        "sha256": "8b16c84155f86a775b79620b77c3e7af11cec9079a6e511fddad108df322e04a",
+        "status": "pending"
+      },
+      {
+        "id": "demo-010-form16",
+        "kind": "form16",
+        "fy": "2025-26",
+        "fileName": "synthetic-form16.pdf",
+        "sizeBytes": 29,
+        "sha256": "287a46f272e55c514061d227c88fff165414e467e5c780dafa2c46d0d5dc0dc2",
+        "status": "pending"
+      },
+      {
+        "id": "demo-010-interest_certificate",
+        "kind": "interest_certificate",
+        "fy": "2025-26",
+        "fileName": "synthetic-interest_certificate.pdf",
+        "sizeBytes": 43,
+        "sha256": "f8f9ed0314c1349b04a84c344ab302034f33e0fc793c9adeb3d82415a65978c6",
+        "status": "pending"
+      },
+      {
+        "id": "demo-010-health_premium_receipt",
+        "kind": "health_premium_receipt",
+        "fy": "2025-26",
+        "fileName": "synthetic-health_premium_receipt.pdf",
+        "sizeBytes": 45,
+        "sha256": "ec8fb62970feff99e455f4154addb7afd1746dd2164b5b39bb4278af43a14074",
+        "status": "pending"
+      }
+    ]
+  }
+]

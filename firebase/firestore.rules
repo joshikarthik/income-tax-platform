@@ -1,0 +1,99 @@
+rules_version = '2';
+
+// Everything a person stores lives under /users/{their own uid}.
+// Nobody can read or write anyone else's data. Signed-out visitors can do nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Money is whole paise: an integer, never negative, with a sane upper limit.
+    function isPaise(value) {
+      return value is int && value >= 0 && value <= 100000000000000;
+    }
+
+    function shortText(value, maxLength) {
+      return value is string && value.size() >= 1 && value.size() <= maxLength;
+    }
+
+    function validProfile() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['displayName', 'residency', 'ageBand'])
+        && data.keys().hasAll(['displayName', 'residency', 'ageBand'])
+        && shortText(data.displayName, 80)
+        && data.residency in ['resident']
+        && data.ageBand in ['below_60'];
+    }
+
+    function validYear() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['assessmentYear', 'status'])
+        && data.keys().hasAll(['assessmentYear', 'status'])
+        && data.assessmentYear.matches('^[0-9]{4}-[0-9]{2}$')
+        && data.status in ['draft', 'final'];
+    }
+
+    function validEntry() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['kind', 'amountPaise', 'label', 'section'])
+        && data.keys().hasAll(['kind', 'amountPaise', 'label'])
+        && data.kind in ['salary', 'basic_salary', 'other_income', 'stcg_equity', 'ltcg_equity',
+                         'deduction', 'tds', 'advance_tax']
+        && isPaise(data.amountPaise)
+        && shortText(data.label, 100)
+        && (!('section' in data) || shortText(data.section, 20));
+    }
+
+    function validNewDocument() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['kind', 'fy', 'fileName', 'sizeBytes', 'sha256', 'storagePath',
+                                  'status'])
+        && data.keys().hasAll(['kind', 'fy', 'fileName', 'sizeBytes', 'sha256', 'storagePath',
+                               'status'])
+        && data.kind in ['salary_slip', 'form16', 'form26as_ais', 'interest_certificate',
+                         'investment_proof', 'health_premium_receipt', 'capital_gains_statement']
+        && data.fy.matches('^[0-9]{4}-[0-9]{2}$')
+        && shortText(data.fileName, 200)
+        && data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 10485760
+        && data.sha256 is string && data.sha256.matches('^[a-f0-9]{64}$')
+        && shortText(data.storagePath, 400)
+        && data.status == 'pending';
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile();
+      allow delete: if false;
+
+      match /years/{fy} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && fy.matches('^[0-9]{4}-[0-9]{2}$') && validYear();
+        allow delete: if false;
+
+        match /entries/{entryId} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid) && validEntry();
+        }
+      }
+
+      // Document records. The person may add a record as "pending" and later mark it "uploaded".
+      // "verified" and "rejected" can only be set by trusted server code, never by the browser.
+      match /documents/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && validNewDocument();
+        allow update: if isOwner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'uploaded';
+      }
+    }
+
+    // Anything not matched above is denied.
+  }
+}
