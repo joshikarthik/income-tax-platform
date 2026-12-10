@@ -1,0 +1,19 @@
+{
+  "name": "income-tax-platform-firebase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:rules:run": "node --test --test-concurrency=1 \"tests/rules/*.test.mjs\"",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-income-tax \"npm run test:rules:run\"",
+    "test": "npm run test:unit && npm run test:rules",
+    "emulators": "firebase emulators:start --only auth,firestore,storage --project demo-income-tax",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^13.10.0",
+    "firebase-tools": "^15.39.0"
+  }
+}

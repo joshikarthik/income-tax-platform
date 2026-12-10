@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// Files live at users/{uid}/documents/{docId}/{fileName}. Only the owner can touch them.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/documents/{docId}/{fileName} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType in ['application/pdf', 'image/png', 'image/jpeg'];
+      // Files are never edited in place: upload a new document instead.
+      allow update: if false;
+    }
+    // Anything not matched above is denied.
+  }
+}

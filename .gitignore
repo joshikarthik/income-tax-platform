@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.hypothesis/
+
+node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+storage-debug.log

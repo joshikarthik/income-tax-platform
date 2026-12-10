@@ -4,7 +4,7 @@
 
 ## Status
 
-Engine version 0 is working: salary and other income, deductions 80C, 80D and 80TTA, both tax regimes, rebate with marginal relief, cess, and a step-by-step explanation of every figure. Scenarios verified against the official calculator are the tests.
+Engine version 0.1 is working: salary and other income, deductions 80C, 80D and 80TTA, both tax regimes, rebate with marginal relief, cess, capital gains on listed equity, employer NPS, TDS and advance tax, property tests, and the limits (no basic exemption adjustment, no surcharge above Rs 50 lakh, equity only). Listing limits is what makes a portfolio project credible. and a step-by-step explanation of every figure. Scenarios verified against the official calculator are the tests.
 
 ## Try the engine
 
