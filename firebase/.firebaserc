@@ -1,6 +1,7 @@
 {
   "projects": {
-    "default": "taxcompass-demo"
+    "default": "taxcompass-demo",
+    "live": "taxcompass-demo"
   },
   "targets": {},
   "etags": {}

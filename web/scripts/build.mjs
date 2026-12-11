@@ -44,4 +44,9 @@ for (const name of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm',
 
 // 4. The document helpers live in firebase/src (they are tested there); the app uses a copy.
 cpSync(join(root, 'firebase', 'src', 'documents.mjs'), join(publicDir, 'js', 'documents.js'));
+// 5. Firebase Hosting can only publish a folder inside the firebase project folder,
+// so stage a copy of the site there.
+const staged = join(root, 'firebase', 'public');
+rmSync(staged, { recursive: true, force: true });
+cpSync(publicDir, staged, { recursive: true });
 console.log('Build finished.');

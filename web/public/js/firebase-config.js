@@ -11,8 +11,8 @@ export const EMULATOR = {
 export const LIVE = {
   useEmulators: false,
   storageEnabled: false, // Cloud Storage needs the Blaze plan; keep false on the free Spark plan.
-  firebase: { apiKey: 'PASTE-FROM-CONSOLE', authDomain: 'PASTE', projectId: 'PASTE',
-    storageBucket: 'PASTE', appId: 'PASTE' },
+  firebase: { apiKey: 'PASTE-FROM-CONSOLEAIzaSyDD-7hNrni2IO4DTBVX8SvhtTxqa-1rDQw', authDomain: 'taxcompass-demo.firebaseapp.com', projectId: 'taxcompass-demo',
+    storageBucket: 'taxcompass-demo.firebasestorage.app', messagingSenderId: "836496155739", appId: '1:836496155739:web:bafbad339fe0dda1534b7e' },
 };
 
 export function pickConfig(hostname) {

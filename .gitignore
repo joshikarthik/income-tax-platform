@@ -235,3 +235,5 @@ web/public/vendor/
 web/public/rules.json
 web/public/js/documents.js
 web/tests/e2e/screenshot.png
+
+firebase/public/
