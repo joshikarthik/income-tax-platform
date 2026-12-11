@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal tax accountant, FY 2025-26</title>
+  <meta name="description" content="Compare the old and new income-tax regimes for FY 2025-26, with every step explained.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+  <header>
+    <h1>Personal tax accountant</h1>
+    <p class="muted">Financial year 2025-26 (assessment year 2026-27). Resident individual below 60.
+      A learning project: use it to understand your tax, not as professional advice.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="account-title">
+      <h2 id="account-title">Your account</h2>
+      <p id="auth-signed-out" class="muted">Sign in to save your figures and keep documents.
+        The calculator below works without signing in.</p>
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="auth-password">Password (at least 6 characters)</label>
+          <input id="auth-password" type="password" autocomplete="current-password">
+        </div>
+        <div class="row">
+          <button class="button" type="submit" id="sign-in">Sign in</button>
+          <button class="button secondary" type="button" id="sign-up">Create account</button>
+        </div>
+      </form>
+      <div id="auth-signed-in" hidden>
+        <p>Signed in as <strong id="auth-user"></strong>.</p>
+        <button class="button secondary" type="button" id="sign-out">Sign out</button>
+      </div>
+      <p id="auth-message" class="status" role="status" hidden></p>
+    </section>
+
+    <section id="calculator" class="card" aria-labelledby="calc-title" tabindex="-1">
+      <h2 id="calc-title">Your figures for the year</h2>
+      <p class="muted">Type amounts in rupees. Leave a box empty if it does not apply.</p>
+      <p id="engine-status" class="status" role="status">Loading the tax engine. The first visit takes a few seconds.</p>
+      <form id="tax-form" novalidate>
+        <div id="fields"></div>
+        <div class="row">
+          <button class="button" type="submit" id="calculate" disabled>Calculate</button>
+          <button class="button secondary" type="button" id="save" hidden>Save to my account</button>
+          <button class="button secondary" type="button" id="load" hidden>Load my saved figures</button>
+        </div>
+      </form>
+      <p id="save-message" class="status" role="status" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Result</h2>
+      <p id="results-empty" class="muted">Enter your figures and press Calculate. Both regimes appear here side by side.</p>
+      <p id="results-error" class="status problem" role="alert" hidden></p>
+      <div id="results" hidden></div>
+      <div id="explain" hidden>
+        <details id="explain-new"><summary>How the new regime figure was worked out</summary><div></div></details>
+        <details id="explain-old"><summary>How the old regime figure was worked out</summary><div></div></details>
+      </div>
+    </section>
+
+    <section class="card" id="whatif-card" aria-labelledby="whatif-title" hidden>
+      <h2 id="whatif-title">What if?</h2>
+      <div class="field">
+        <label for="whatif-80c">Extra investment under section 80C (rupees)</label>
+        <p class="help">Section 80C still has room only if you have not used the full limit.</p>
+        <input id="whatif-80c" type="text" inputmode="decimal" autocomplete="off" aria-describedby="whatif-error">
+        <p id="whatif-error" class="error" role="alert"></p>
+      </div>
+      <button class="button secondary" type="button" id="whatif-run">Show the difference</button>
+      <div id="whatif-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="vault" aria-labelledby="vault-title" hidden>
+      <h2 id="vault-title">Document vault</h2>
+      <p class="muted">Each file gets a fingerprint (SHA-256) so you can prove later that it has not changed.
+        Files: PDF, PNG or JPEG, up to 10 MB.</p>
+      <p id="vault-disabled" class="status problem" hidden>Document storage is switched off for this project (it needs the paid Blaze plan).</p>
+      <form id="vault-form" novalidate>
+        <div class="field">
+          <label for="vault-kind">What is this document?</label>
+          <select id="vault-kind"></select>
+        </div>
+        <div class="field">
+          <label for="vault-file">File</label>
+          <input id="vault-file" type="file" accept="application/pdf,image/png,image/jpeg">
+        </div>
+        <button class="button" type="submit" id="vault-upload">Upload</button>
+      </form>
+      <p id="vault-message" class="status" role="status" hidden></p>
+      <h3>Your documents</h3>
+      <ul id="vault-list"></ul>
+    </section>
+  </main>
+
+  <footer class="muted">
+    <p id="rules-note"></p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

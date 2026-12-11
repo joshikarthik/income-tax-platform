@@ -48,6 +48,19 @@ guided walkthrough for filing on the official portal.
     uv sync --locked
     uv run pytest
 
+## The web app
+
+Live demo:  https://taxcompass-demo.web.app (synthetic data only).
+
+![Calculator on a phone](docs/screenshots/app-phone.png)
+
+The page runs the real Python tax engine in your browser with Pyodide, shows the old and new
+regimes side by side, and explains every step. Accounts, saved figures and the document vault
+use Firebase, protected by the security rules in `firebase/`. See ADR 0008 for why there is no
+framework.
+
+Run it locally: `cd web`, `npm install`, `npm run build`, `npm run serve`.
+
 ## Licence
 
 MIT

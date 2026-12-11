@@ -22,3 +22,9 @@ Before upgrading, set a budget alert and read the current quota pages again.
 ## Consequences
 - The engine stays free of any hosting code, so the choice can change later without touching it.
 - The web app calls one function, "compare regimes for this input", so the hosting choice is hidden behind it.
+
+## Update (phase 6)
+Decision: the engine runs in the browser with Pyodide. The calculator needs no server, no
+cost and no network call for tax figures, so the live demo works on the free Spark plan.
+A Cloud Function stays an option once the project moves to Blaze (for example to compute on
+trusted ground before a return is filed). The engine package is the same either way.

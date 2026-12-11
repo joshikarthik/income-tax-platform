@@ -1,0 +1,38 @@
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: var(--space-3); margin-bottom: var(--space-3); }
+fieldset { border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 var(--space-3);
+  padding: var(--space-3); }
+legend { font-weight: 600; padding: 0 var(--space-2); }
+.field { margin-bottom: var(--space-3); }
+.field label { display: block; font-weight: 600; }
+.help { margin: 0 0 var(--space-1); color: var(--muted); font-size: 0.9rem; }
+input[type='text'], input[type='email'], input[type='password'], input[type='file'], select {
+  width: 100%; max-width: 22rem; padding: var(--space-2); font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--muted); border-radius: var(--radius);
+}
+input[aria-invalid='true'] { border-color: var(--danger); border-width: 2px; }
+.error { color: var(--danger); margin: var(--space-1) 0 0; font-size: 0.9rem; }
+.button { font: inherit; font-weight: 600; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius); border: 2px solid var(--primary); cursor: pointer;
+  background: var(--primary); color: var(--on-primary); }
+.button.secondary { background: var(--surface); color: var(--primary); }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.status { padding: var(--space-2) var(--space-3); border-radius: var(--radius);
+  background: var(--good-bg); color: var(--good-text); }
+.status.problem { background: var(--surface); color: var(--danger); border: 2px solid var(--danger); }
+.verdict { font-size: 1.15rem; font-weight: 700; background: var(--good-bg); color: var(--good-text);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
+table.results { width: 100%; border-collapse: collapse; }
+table.results th, table.results td { text-align: right; padding: var(--space-2);
+  border-bottom: 1px solid var(--border); }
+table.results th[scope='row'], table.results thead th:first-child { text-align: left; }
+.trace { padding-left: var(--space-4); }
+.trace li { margin-bottom: var(--space-2); }
+.trace .detail { display: block; color: var(--muted); }
+.trace .rule { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+details { margin-top: var(--space-2); }
+summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 36rem) {
+  table.results th, table.results td { padding: var(--space-1); font-size: 0.9rem; }
+}

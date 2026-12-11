@@ -229,3 +229,11 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 storage-debug.log
+
+web/public/engine/
+web/public/vendor/
+web/public/rules.json
+web/public/js/documents.js
+web/tests/e2e/screenshot.png
+
+firebase/public/
