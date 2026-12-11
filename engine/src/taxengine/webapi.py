@@ -1,0 +1,66 @@
+"""The one function the web app calls: JSON text in, JSON text out.
+
+The browser (through Pyodide) can only pass simple values across to Python, so this module
+turns text into a TaxpayerInputs, runs the engine, and turns the answer back into text.
+It never raises: every problem comes back as {"ok": false, "error": "..."}.
+"""
+
+import json
+from dataclasses import asdict, fields
+from typing import Any
+
+from taxengine.pipeline import RegimeResult, TaxpayerInputs, compare_regimes
+from taxengine.rules import load_rules_data
+
+_INT_FIELDS = {f.name for f in fields(TaxpayerInputs) if f.name != "deductions_paise"}
+
+
+def _whole_paise(value: Any, name: str) -> int:
+    # bool is a kind of int in Python, so rule it out explicitly.
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{name} must be a whole number of paise, zero or more")
+    return value
+
+
+def _parse_inputs(request: str) -> TaxpayerInputs:
+    try:
+        raw = json.loads(request)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"The request is not valid JSON: {error}") from error
+    if not isinstance(raw, dict):
+        raise ValueError("The request must be a JSON object")
+    unknown = set(raw) - _INT_FIELDS - {"deductions_paise"}
+    if unknown:
+        raise ValueError(f"Unknown field(s): {', '.join(sorted(unknown))}")
+    values: dict[str, Any] = {
+        name: _whole_paise(raw[name], name) for name in _INT_FIELDS & set(raw)
+    }
+    deductions = raw.get("deductions_paise", {})
+    if not isinstance(deductions, dict):
+        raise ValueError('deductions_paise must be an object such as {"80C": 15000000}')
+    values["deductions_paise"] = {
+        str(section): _whole_paise(amount, f"deductions_paise.{section}")
+        for section, amount in deductions.items()
+    }
+    return TaxpayerInputs(**values)
+
+
+def _regime_to_dict(result: RegimeResult) -> dict[str, Any]:
+    return asdict(result)  # nested TraceStep dataclasses become plain dicts too
+
+
+def calculate_json(request: str, rules_json: str) -> str:
+    try:
+        rules = load_rules_data(json.loads(rules_json))
+        comparison = compare_regimes(_parse_inputs(request), rules)
+    except ValueError as error:  # RulesError and UnsupportedIncomeError are ValueErrors
+        return json.dumps({"ok": False, "error": str(error)})
+    return json.dumps(
+        {
+            "ok": True,
+            "cheaper": comparison.cheaper,
+            "saving_paise": comparison.saving_paise,
+            "new": _regime_to_dict(comparison.new),
+            "old": _regime_to_dict(comparison.old),
+        }
+    )

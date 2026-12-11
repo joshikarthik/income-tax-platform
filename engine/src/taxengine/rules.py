@@ -8,8 +8,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 
 class RulesError(ValueError):
     """The rules file is missing something or contains something invalid."""
@@ -198,12 +196,24 @@ def _check_sources(value: Any) -> None:
 
 
 def load_rules(path: Path) -> RuleSet:
-    with path.open(encoding="utf-8") as handle:
-        raw = yaml.safe_load(handle)
+    return load_rules_text(path.read_text(encoding="utf-8"))
+
+
+def load_rules_text(text: str) -> RuleSet:
+    """Read rules written as YAML text."""
+    # Imported here, not at the top, so code that only has JSON (the browser) needs no YAML library.
+    import yaml
+
+    return load_rules_data(yaml.safe_load(text))
+
+
+def load_rules_data(raw: Any) -> RuleSet:
+    """Validate rules already turned into plain Python data (dicts, lists, numbers, text)."""
     data = _mapping(
         raw,
         "rules file",
         {
+            # ... keep every line of your existing function from here down, unchanged ...
             "assessment_year",
             "law",
             "cess_percent",
