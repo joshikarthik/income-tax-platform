@@ -1,0 +1,19 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; font: 1rem/1.55 var(--font); color: var(--text); background: var(--bg);
+}
+main, header, footer { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3); }
+h1 { font-size: 1.75rem; margin: 0 0 var(--space-2); }
+h2 { font-size: 1.3rem; margin: var(--space-4) 0 var(--space-2); }
+h3 { font-size: 1.05rem; margin: 0 0 var(--space-2); }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link { position: absolute; left: var(--space-2); top: -4rem; background: var(--surface);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
+.skip-link:focus { top: var(--space-2); }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
