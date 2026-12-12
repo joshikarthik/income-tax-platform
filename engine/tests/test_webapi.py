@@ -5,10 +5,11 @@ import yaml
 
 from taxengine.export_rules import export_rules
 from taxengine.rules import load_rules, load_rules_data, load_rules_text
-from taxengine.webapi import calculate_json
+from taxengine.webapi import calculate_json, reconcile_json
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RULES_FILE = REPO_ROOT / "rules" / "fy2025-26.yaml"
+RECON = REPO_ROOT / "data" / "synthetic" / "reconciliation"
 # The browser gets the rules as JSON (no YAML library needed there).
 RULES_TEXT = json.dumps(yaml.safe_load(RULES_FILE.read_text(encoding="utf-8")))
 
@@ -65,3 +66,27 @@ def test_calculate_json_passes_engine_refusals_on_as_messages() -> None:
     too_big = json.loads(calculate_json('{"salary_gross_paise": 99999999999}', RULES_TEXT))
     assert too_big["ok"] is False
     assert too_big["error"]
+
+def test_reconcile_json_returns_flags_with_actions() -> None:
+    mine = (RECON / "records-with-problems.csv").read_text(encoding="utf-8")
+    statement = (RECON / "statement-clean.csv").read_text(encoding="utf-8")
+    reply = json.loads(reconcile_json(mine, statement))
+    assert reply["ok"] is True
+    assert reply["matched"] == 1
+    assert {f["kind"] for f in reply["flags"]} == {
+        "amount_differs",
+        "missing_in_records",
+        "missing_in_statement",
+    }
+    assert all(f["action"] for f in reply["flags"])
+    assert reply["statement_tax_total_paise"] == 12_500_000 + 240_000 + 180_000
+    assert reply["mine_tax_total_paise"] == 12_000_000 + 240_000 + 250_000
+
+
+def test_reconcile_json_reports_a_bad_file_with_the_side_that_is_wrong() -> None:
+    good = (RECON / "statement-clean.csv").read_text(encoding="utf-8")
+    reply = json.loads(reconcile_json("nonsense", good))
+    assert reply["ok"] is False
+    assert reply["error"].startswith("Your records file:")
+    reply = json.loads(reconcile_json(good, "nonsense"))
+    assert reply["error"].startswith("The statement file:")
