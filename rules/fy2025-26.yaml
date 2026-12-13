@@ -1,5 +1,6 @@
 # Rules for FY 2025-26 (AY 2026-27), Income-tax Act, 1961.
 # Resident individual below 60. Every figure is whole paise.
+income_year: "2025-26"
 assessment_year: "2026-27"
 law: "Income-tax Act, 1961"
 cess_percent: 4

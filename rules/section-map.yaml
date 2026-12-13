@@ -1,0 +1,31 @@
+# VERIFY every ita2025 value on the department's own section page before trusting it.
+# Candidates below come from one third-party table (ClearTax) and are NOT confirmed.
+concepts:
+  80C:
+    label: Investments such as PPF and ELSS
+    ita1961: 80C
+    ita2025: "123"
+    source:
+      link: https://www.incometaxindia.gov.in/
+      date_read: "2026-12-13"
+  80D:
+    label: Health insurance premium
+    ita1961: 80D
+    ita2025: "126"
+    source:
+      link: https://www.incometaxindia.gov.in/
+      date_read: "2026-12-13"
+  80TTA:
+    label: Savings account interest
+    ita1961: 80TTA
+    ita2025: "153"
+    source:
+      link: https://www.incometaxindia.gov.in/
+      date_read: "2026-12-13"
+  80CCD2:
+    label: Employer NPS contribution
+    ita1961: 80CCD(2)
+    ita2025: "124"
+    source:
+      link: https://www.incometaxindia.gov.in/
+      date_read: "2026-12-13"

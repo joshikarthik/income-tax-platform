@@ -9,7 +9,7 @@ from pathlib import Path
 
 from taxengine.money import format_inr
 from taxengine.pipeline import compare_regimes
-from taxengine.rules import load_rules
+from taxengine.rulebook import load_rulebook
 from taxengine.scenarios import load_scenario
 from taxengine.trace import format_trace
 
@@ -18,8 +18,9 @@ def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print("usage: python -m taxengine <scenario.yaml>")
         return 2
-    rules = load_rules(Path(__file__).resolve().parents[3] / "rules" / "fy2025-26.yaml")
+    book = load_rulebook(Path(__file__).resolve().parents[3] / "rules")
     scenario = load_scenario(Path(argv[1]))
+    rules = book.for_year(scenario.income_year)
     comparison = compare_regimes(scenario.inputs, rules)
     for result in (comparison.new, comparison.old):
         print(f"=== {result.regime.upper()} REGIME ===")

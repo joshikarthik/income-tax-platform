@@ -38,3 +38,20 @@ def test_loader_rejects_a_missing_expected_field(tmp_path: Path) -> None:
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(ScenarioError):
         load_scenario(bad)
+
+
+def test_a_scenario_can_name_its_income_year_directly(tmp_path: Path) -> None:
+    text = S01.read_text(encoding="utf-8").replace(
+        'assessment_year: "2026-27"', 'income_year: "2026-27"'
+    )
+    path = tmp_path / "S99.yaml"
+    path.write_text(text, encoding="utf-8")
+    assert load_scenario(path).income_year == "2026-27"
+
+
+def test_a_scenario_without_any_year_is_refused(tmp_path: Path) -> None:
+    text = S01.read_text(encoding="utf-8").replace('assessment_year: "2026-27"\n', "")
+    path = tmp_path / "S99.yaml"
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(ScenarioError, match="income_year"):
+        load_scenario(path)

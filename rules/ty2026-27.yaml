@@ -1,0 +1,52 @@
+# Rules for Tax Year 2026-27, Income-tax Act, 2025.
+# Resident individual below 60. Every figure is whole paise.
+# VERIFY comments mark figures copied from FY 2025-26 that I did NOT see on a 2026-27 page.
+income_year: "2026-27"
+law: "Income-tax Act, 2025"
+cess_percent: 4  # VERIFY: Finance Act 2026
+max_supported_taxable_income_paise: 500000000  # our own engine limit, not law
+
+capital_gains:
+  stcg_equity_rate_basis_points: 2000   # section 196: 20% (read on the page)
+  ltcg_equity_rate_basis_points: 1250   # section 197: 12.5% (read on the page)
+  ltcg_equity_exemption_paise: 12500000  # VERIFY: Rs 1,25,000, section 198
+
+regimes:
+  new:
+    standard_deduction_paise: 7500000  # VERIFY: section 19
+    slabs:  # section 202(1) (read on the page)
+      - {upto_paise: 40000000, rate_percent: 0}
+      - {upto_paise: 80000000, rate_percent: 5}
+      - {upto_paise: 120000000, rate_percent: 10}
+      - {upto_paise: 160000000, rate_percent: 15}
+      - {upto_paise: 200000000, rate_percent: 20}
+      - {upto_paise: 240000000, rate_percent: 25}
+      - {upto_paise: null, rate_percent: 30}
+    # section 156(2): Rs 60,000 up to Rs 12 lakh, with marginal relief (read on the page)
+    rebate: {max_paise: 6000000, income_limit_paise: 120000000, marginal_relief: true, applies_to_special_rate_tax: false}
+    deduction_caps_paise: {}
+    employer_nps_percent_of_basic: 14  # VERIFY
+  old:
+    standard_deduction_paise: 5000000  # VERIFY: section 19
+    slabs:  # VERIFY: old-regime slabs for Tax Year 2026-27 (not in section 202)
+      - {upto_paise: 25000000, rate_percent: 0}
+      - {upto_paise: 50000000, rate_percent: 5}
+      - {upto_paise: 100000000, rate_percent: 20}
+      - {upto_paise: null, rate_percent: 30}
+    # VERIFY: Rs 12,500 up to Rs 5 lakh (section 156(1)); is it for the old regime? is marginal relief off?
+    rebate: {max_paise: 1250000, income_limit_paise: 50000000, marginal_relief: false, applies_to_special_rate_tax: true}
+    deduction_caps_paise:  # VERIFY: all three caps, under the new section numbers
+      "80C": 15000000
+      "80D": 2500000
+      "80TTA": 1000000
+    employer_nps_percent_of_basic: 10  # VERIFY
+
+sources:
+  - {figure: "new-regime slabs and opt-out", link: "https://www.incometaxindia.gov.in/w/section-202-76", date_read: "2026-12-13"}
+  - {figure: "rebate", link: "https://www.incometaxindia.gov.in/w/section-156-88", date_read: "2026-12-13"}
+  - {figure: "standard deduction", link: "https://wm.incometaxindia.gov.in/w/section-19-206", date_read: "2026-12-13"}
+  - {figure: "cess", link: "https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1", date_read: "2026-12-13"}
+  - {figure: "old-regime rates", link: "https://www.indiabudget.gov.in/doc/memo.pdf", date_read: "2026-12-13"}
+  - {figure: "short-term capital gains 20%", link: "https://www.incometaxindia.gov.in/w/section-196-76", date_read: "2026-12-13"}
+  - {figure: "long-term capital gains 12.5%", link: "https://www.incometaxindia.gov.in/w/section-197-78", date_read: "2026-12-13"}
+  - {figure: "long-term gains exemption", link: "https://www.incometaxindia.gov.in/w/section-198-76", date_read: "2026-12-13"}

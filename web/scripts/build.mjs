@@ -19,9 +19,9 @@ function run(command, args, cwd) {
   execFileSync(command, args, { cwd, stdio: 'inherit' });
 }
 
-// 1. Rules: the same validation as the engine tests, then JSON for the browser.
+// 1. Rules: every year in the rules folder, validated like the engine tests do, as one JSON file.
 run('uv', ['run', 'python', '-m', 'taxengine.export_rules',
-  join(root, 'rules', 'fy2025-26.yaml'), join(publicDir, 'rules.json')], engineDir);
+  join(root, 'rules'), join(publicDir, 'rules.json')], engineDir);
 
 // 2. Engine wheel.
 const wheelDir = join(publicDir, 'engine');

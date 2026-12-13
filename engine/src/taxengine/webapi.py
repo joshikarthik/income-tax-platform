@@ -10,6 +10,7 @@ from dataclasses import asdict, fields
 from typing import Any
 
 from taxengine.pipeline import RegimeResult, TaxpayerInputs, compare_regimes
+from taxengine.reconcile import CreditRow, parse_rows, reconcile
 from taxengine.rules import load_rules_data
 
 _INT_FIELDS = {f.name for f in fields(TaxpayerInputs) if f.name != "deductions_paise"}
@@ -64,3 +65,29 @@ def calculate_json(request: str, rules_json: str) -> str:
             "old": _regime_to_dict(comparison.old),
         }
     )
+
+
+def reconcile_json(records_csv: str, statement_csv: str) -> str:
+    """Compare two CSV files (text) and return the flags as JSON text. Never raises."""
+    try:
+        mine = _read_side("Your records file", records_csv)
+        statement = _read_side("The statement file", statement_csv)
+    except ValueError as error:
+        return json.dumps({"ok": False, "error": str(error)})
+    result = reconcile(mine, statement)
+    return json.dumps(
+        {
+            "ok": True,
+            "matched": result.matched,
+            "mine_tax_total_paise": result.mine_tax_total_paise,
+            "statement_tax_total_paise": result.statement_tax_total_paise,
+            "flags": [{**asdict(flag), "kind": flag.kind.value} for flag in result.flags],
+        }
+    )
+
+
+def _read_side(label: str, text: str) -> list[CreditRow]:
+    try:
+        return parse_rows(text)
+    except ValueError as error:
+        raise ValueError(f"{label}: {error}") from error
