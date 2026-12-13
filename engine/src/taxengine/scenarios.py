@@ -73,6 +73,7 @@ def _whole_paise(value: Any, where: str) -> int:
         raise ScenarioError(f"{where}: expected whole paise (a non-negative integer)")
     return value
 
+
 def _income_year(raw: dict[str, Any], file_name: str) -> str:
     """The year a scenario belongs to: stated directly, or worked out from its assessment year."""
     if "income_year" in raw:

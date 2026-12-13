@@ -58,6 +58,7 @@ def test_bad_rules_files_are_rejected(tmp_path: Path, change: str) -> None:
     with pytest.raises(RulesError):
         load_rules(_write_variant(tmp_path, change))
 
+
 def test_income_year_and_law_are_loaded() -> None:
     rules = load_rules(RULES_FILE)
     assert rules.income_year == "2025-26"
@@ -69,7 +70,6 @@ def test_income_year_and_law_are_loaded() -> None:
     ("income_year", "ok"),
     [("2025-26", True), ("2026-27", True), ("2099-00", True), ("2025-27", False), ("25-26", False)],
 )
-
 def test_income_year_must_be_two_consecutive_years(
     tmp_path: Path, income_year: str, ok: bool
 ) -> None:

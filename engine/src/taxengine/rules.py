@@ -3,6 +3,7 @@
 The engine never hard-codes a tax figure. Every figure comes from a rules file,
 and this loader refuses a file that is incomplete or looks wrong.
 """
+
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -187,6 +188,7 @@ def _capital_gains(value: Any) -> CapitalGainsRules:
         ),
     )
 
+
 def _text(value: Any, where: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise RulesError(f"{where}: must be non-empty text")
@@ -198,6 +200,7 @@ def _income_year(value: Any) -> str:
     if match is None or (int(match.group(1)) + 1) % 100 != int(match.group(2)):
         raise RulesError(f"income_year: {value!r} must be two consecutive years like 2025-26")
     return str(value)
+
 
 def _check_sources(value: Any) -> None:
     if not isinstance(value, list) or not value:

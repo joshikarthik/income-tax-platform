@@ -67,6 +67,7 @@ def test_calculate_json_passes_engine_refusals_on_as_messages() -> None:
     assert too_big["ok"] is False
     assert too_big["error"]
 
+
 def test_reconcile_json_returns_flags_with_actions() -> None:
     mine = (RECON / "records-with-problems.csv").read_text(encoding="utf-8")
     statement = (RECON / "statement-clean.csv").read_text(encoding="utf-8")
@@ -90,6 +91,7 @@ def test_reconcile_json_reports_a_bad_file_with_the_side_that_is_wrong() -> None
     assert reply["error"].startswith("Your records file:")
     reply = json.loads(reconcile_json(good, "nonsense"))
     assert reply["error"].startswith("The statement file:")
+
 
 def test_export_rulebook_writes_every_year_as_json(tmp_path: Path) -> None:
     target = tmp_path / "rules.json"

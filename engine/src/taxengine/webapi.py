@@ -66,6 +66,7 @@ def calculate_json(request: str, rules_json: str) -> str:
         }
     )
 
+
 def reconcile_json(records_csv: str, statement_csv: str) -> str:
     """Compare two CSV files (text) and return the flags as JSON text. Never raises."""
     try:
