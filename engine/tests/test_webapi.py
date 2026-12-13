@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from taxengine.export_rules import export_rules
+from taxengine.export_rules import export_rulebook, export_rules
 from taxengine.rules import load_rules, load_rules_data, load_rules_text
 from taxengine.webapi import calculate_json, reconcile_json
 
@@ -90,3 +90,11 @@ def test_reconcile_json_reports_a_bad_file_with_the_side_that_is_wrong() -> None
     assert reply["error"].startswith("Your records file:")
     reply = json.loads(reconcile_json(good, "nonsense"))
     assert reply["error"].startswith("The statement file:")
+
+def test_export_rulebook_writes_every_year_as_json(tmp_path: Path) -> None:
+    target = tmp_path / "rules.json"
+    export_rulebook(REPO_ROOT / "rules", target)
+    book = json.loads(target.read_text(encoding="utf-8"))
+    assert set(book) == {"2025-26", "2026-27"}
+    assert load_rules_data(book["2025-26"]).law == "Income-tax Act, 1961"
+    assert load_rules_data(book["2026-27"]).law == "Income-tax Act, 2025"

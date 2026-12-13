@@ -3,7 +3,7 @@
 The engine never hard-codes a tax figure. Every figure comes from a rules file,
 and this loader refuses a file that is incomplete or looks wrong.
 """
-
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -45,7 +45,9 @@ class RegimeRules:
 
 @dataclass(frozen=True, slots=True)
 class RuleSet:
-    assessment_year: str
+    income_year: str
+    law: str
+    assessment_year: str | None
     cess_percent: int
     max_supported_taxable_income_paise: int
     capital_gains: CapitalGainsRules
@@ -59,11 +61,13 @@ class RuleSet:
         return sections
 
 
-def _mapping(value: Any, where: str, keys: set[str]) -> dict[str, Any]:
+def _mapping(
+    value: Any, where: str, keys: set[str], optional: frozenset[str] = frozenset()
+) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise RulesError(f"{where}: expected a mapping")
     missing = keys - set(value)
-    extra = set(value) - keys
+    extra = set(value) - keys - optional
     if missing:
         raise RulesError(f"{where}: missing {sorted(missing)}")
     if extra:
@@ -183,6 +187,17 @@ def _capital_gains(value: Any) -> CapitalGainsRules:
         ),
     )
 
+def _text(value: Any, where: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise RulesError(f"{where}: must be non-empty text")
+    return value
+
+
+def _income_year(value: Any) -> str:
+    match = re.fullmatch(r"(\d{4})-(\d{2})", value) if isinstance(value, str) else None
+    if match is None or (int(match.group(1)) + 1) % 100 != int(match.group(2)):
+        raise RulesError(f"income_year: {value!r} must be two consecutive years like 2025-26")
+    return str(value)
 
 def _check_sources(value: Any) -> None:
     if not isinstance(value, list) or not value:
@@ -213,8 +228,7 @@ def load_rules_data(raw: Any) -> RuleSet:
         raw,
         "rules file",
         {
-            # ... keep every line of your existing function from here down, unchanged ...
-            "assessment_year",
+            "income_year",
             "law",
             "cess_percent",
             "max_supported_taxable_income_paise",
@@ -222,11 +236,16 @@ def load_rules_data(raw: Any) -> RuleSet:
             "regimes",
             "sources",
         },
+        optional=frozenset({"assessment_year"}),  # the 2025 Act has no assessment year
     )
     _check_sources(data["sources"])
     regimes_raw = _mapping(data["regimes"], "regimes", {"new", "old"})
     return RuleSet(
-        assessment_year=str(data["assessment_year"]),
+        income_year=_income_year(data.get("income_year")),
+        law=_text(data.get("law"), "law"),
+        assessment_year=(
+            None if data.get("assessment_year") is None else str(data["assessment_year"])
+        ),
         cess_percent=_percent(data["cess_percent"], "cess_percent"),
         max_supported_taxable_income_paise=_paise(
             data["max_supported_taxable_income_paise"], "max_supported_taxable_income_paise"

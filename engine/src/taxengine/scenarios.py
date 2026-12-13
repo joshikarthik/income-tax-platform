@@ -8,6 +8,7 @@ from typing import Any
 import yaml
 
 from taxengine.pipeline import RegimeResult, TaxpayerInputs, compute_regime
+from taxengine.rulebook import income_year_of_assessment_year
 from taxengine.rules import RuleSet
 
 EXPECTED_FIELDS = (
@@ -37,6 +38,7 @@ SIMPLE_INPUTS = {
 }
 TOP_LEVEL_KEYS = {
     "id",
+    "income_year",
     "title",
     "assessment_year",
     "status",
@@ -59,6 +61,7 @@ class ScenarioError(ValueError):
 @dataclass(frozen=True, slots=True)
 class Scenario:
     id: str
+    income_year: str
     requires_phase: int
     rounding: str  # "none" or "drop_paise"
     inputs: TaxpayerInputs
@@ -69,6 +72,17 @@ def _whole_paise(value: Any, where: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise ScenarioError(f"{where}: expected whole paise (a non-negative integer)")
     return value
+
+def _income_year(raw: dict[str, Any], file_name: str) -> str:
+    """The year a scenario belongs to: stated directly, or worked out from its assessment year."""
+    if "income_year" in raw:
+        return str(raw["income_year"])
+    if "assessment_year" in raw:
+        try:
+            return income_year_of_assessment_year(str(raw["assessment_year"]))
+        except ValueError as error:
+            raise ScenarioError(f"{file_name}: {error}") from error
+    raise ScenarioError(f"{file_name}: needs an income_year (or an assessment_year)")
 
 
 def _parse_inputs(raw: Any) -> TaxpayerInputs:
@@ -109,6 +123,7 @@ def load_scenario(path: Path) -> Scenario:
     rounding = raw.get("rounding", "none")
     if rounding not in ("none", "drop_paise"):
         raise ScenarioError(f"{path.name}: rounding must be 'none' or 'drop_paise'")
+    income_year = _income_year(raw, path.name)
     inputs = _parse_inputs(raw.get("inputs"))
     expected: dict[str, dict[str, int]] = {}
     for regime, key in (("new", "expected_new_regime"), ("old", "expected_old_regime")):
@@ -120,7 +135,7 @@ def load_scenario(path: Path) -> Scenario:
         if unknown:
             raise ScenarioError(f"{path.name}: {key} has unknown fields {sorted(unknown)}")
         expected[regime] = {f: _whole_paise(v, f"{key}.{f}") for f, v in block.items()}
-    return Scenario(str(raw["id"]), int(requires_phase), rounding, inputs, expected)
+    return Scenario(str(raw["id"]), income_year, int(requires_phase), rounding, inputs, expected)
 
 
 def _actual(result: RegimeResult, rounding: str) -> dict[str, int]:
