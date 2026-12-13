@@ -36,3 +36,8 @@ summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 36rem) {
   table.results th, table.results td { padding: var(--space-1); font-size: 0.9rem; }
 }
+.flags { list-style: none; padding: 0; }
+.flag { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3);
+  margin-bottom: var(--space-3); }
+.action { background: var(--good-bg); color: var(--good-text); padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius); }

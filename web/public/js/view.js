@@ -76,3 +76,42 @@ export function renderWhatIf(summary, extraPaise) {
     `<ul><li>${escapeHtml(changeText('Old regime', summary.old_change_paise))}</li>` +
     `<li>${escapeHtml(changeText('New regime', summary.new_change_paise))}</li></ul>`;
 }
+
+export function yearLabel({ year, law, assessmentYear }) {
+  return assessmentYear
+    ? `FY ${year} (assessment year ${assessmentYear}), ${law}`
+    : `Tax Year ${year}, ${law}`;
+}
+
+const FLAG_TITLES = {
+  missing_in_records: 'Not in your records',
+  missing_in_statement: 'Not in the statement',
+  amount_differs: 'Amount differs',
+};
+
+function renderFlag(f) {
+  const title = FLAG_TITLES[f.kind] ?? f.kind;
+  return '<li class="flag">' +
+    `<h3>${escapeHtml(title)}: ${escapeHtml(f.deductor || 'Unnamed deductor')}</h3>` +
+    `<p class="muted">TAN ${escapeHtml(f.tan)}, section ${escapeHtml(f.section)}</p>` +
+    '<table class="results"><thead><tr><th scope="col">Tax deducted</th>' +
+    '<th scope="col">Your records</th><th scope="col">Statement</th></tr></thead><tbody>' +
+    `<tr><th scope="row">Amount paid or credited</th><td>${escapeHtml(formatInr(f.mine_paid_paise))}</td>` +
+    `<td>${escapeHtml(formatInr(f.statement_paid_paise))}</td></tr>` +
+    `<tr><th scope="row">Tax deducted</th><td>${escapeHtml(formatInr(f.mine_tax_paise))}</td>` +
+    `<td>${escapeHtml(formatInr(f.statement_tax_paise))}</td></tr></tbody></table>` +
+    `<p>Difference in tax: <strong>${escapeHtml(formatInr(Math.abs(f.tax_difference_paise)))}</strong></p>` +
+    `<p class="action"><strong>What to do:</strong> ${escapeHtml(f.action)}</p></li>`;
+}
+
+export function renderReconciliation(reply) {
+  const summary = `<p>${reply.matched} rows match. Tax deducted in your records: ` +
+    `${escapeHtml(formatInr(reply.mine_tax_total_paise))}. In the statement: ` +
+    `${escapeHtml(formatInr(reply.statement_tax_total_paise))}.</p>`;
+  if (reply.flags.length === 0) {
+    return `<p class="verdict" role="status">Everything matches.</p>${summary}`;
+  }
+  const count = reply.flags.length;
+  return `<p class="verdict" role="status">${count} ${count === 1 ? 'thing needs' : 'things need'} ` +
+    `your attention.</p>${summary}<ul class="flags">${reply.flags.map(renderFlag).join('')}</ul>`;
+}

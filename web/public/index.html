@@ -47,6 +47,11 @@
       <h2 id="calc-title">Your figures for the year</h2>
       <p class="muted">Type amounts in rupees. Leave a box empty if it does not apply.</p>
       <p id="engine-status" class="status" role="status">Loading the tax engine. The first visit takes a few seconds.</p>
+      <div class="field">
+        <label for="year">Year</label>
+        <select id="year" disabled></select>
+        <p id="year-note" class="help"></p>
+      </div>
       <form id="tax-form" novalidate>
         <div id="fields"></div>
         <div class="row">
@@ -57,7 +62,25 @@
       </form>
       <p id="save-message" class="status" role="status" hidden></p>
     </section>
-
+    <section class="card" id="reconcile" aria-labelledby="reconcile-title">
+      <h2 id="reconcile-title">Check against the department's statement</h2>
+      <p class="muted">Choose two CSV files: your own records of tax deducted (from Form 16 and bank
+        certificates) and the statement as a CSV in the same layout. The files are read in your
+        browser and are not uploaded anywhere.</p>
+      <div class="field">
+        <label for="recon-mine">Your records (CSV)</label>
+        <input id="recon-mine" type="file" accept=".csv,text/csv">
+      </div>
+      <div class="field">
+        <label for="recon-statement">The statement (CSV)</label>
+        <input id="recon-statement" type="file" accept=".csv,text/csv">
+      </div>
+      <button class="button" type="button" id="recon-run" disabled>Compare</button>
+      <p id="recon-error" class="status problem" role="alert" hidden></p>
+      <p id="recon-note" class="status" role="status" hidden></p>
+      <div id="recon-result"></div>
+      <button class="button secondary" type="button" id="recon-use" hidden>Use the statement's total tax deducted as my TDS</button>
+    </section>
     <section class="card" aria-labelledby="results-title">
       <h2 id="results-title" tabindex="-1">Result</h2>
       <p id="results-empty" class="muted">Enter your figures and press Calculate. Both regimes appear here side by side.</p>

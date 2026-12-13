@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  escapeHtml, renderComparison, renderTrace, renderWhatIf, whatIfSummary,
+  escapeHtml, renderComparison, renderTrace, renderWhatIf, whatIfSummary, renderReconciliation, yearLabel
 } from '../../public/js/view.js';
 
 const regime = (over) => ({
@@ -70,4 +70,66 @@ test('what-if text says who pays less, in plain words', () => {
   assert.match(html, /₹50,000\.00/);
   assert.match(html, /Old regime: you pay ₹100\.00 less/);
   assert.match(html, /New regime: no change/);
+});
+
+const flag = (over) => ({
+  kind: 'amount_differs',
+  tan: 'ZZZZ00001A',
+  deductor: 'Example <Software> Ltd',
+  section: '192',
+  mine_paid_paise: 150_000_000,
+  mine_tax_paise: 12_000_000,
+  statement_paid_paise: 150_000_000,
+  statement_tax_paise: 12_500_000,
+  tax_difference_paise: -500_000,
+  action: 'Compare with your certificate.',
+  ...over,
+});
+const recon = (over) => ({
+  ok: true,
+  matched: 2,
+  mine_tax_total_paise: 12_000_000,
+  statement_tax_total_paise: 12_500_000,
+  flags: [flag({})],
+  ...over,
+});
+
+test('reconciliation shows each flag with both sides, the difference and the action', () => {
+  const html = renderReconciliation(recon({}));
+  assert.match(html, /Amount differs/);
+  assert.match(html, /ZZZZ00001A/);
+  assert.match(html, /₹1,20,000\.00/);
+  assert.match(html, /₹1,25,000\.00/);
+  assert.match(html, /₹5,000\.00/);
+  assert.match(html, /Compare with your certificate\./);
+  assert.match(html, /2 rows match/);
+});
+
+test('reconciliation escapes the deductor name from the file', () => {
+  const html = renderReconciliation(recon({}));
+  assert.ok(!html.includes('<Software>'));
+  assert.match(html, /Example &lt;Software&gt; Ltd/);
+});
+
+test('each kind of flag has its own plain title', () => {
+  const kinds = ['missing_in_records', 'missing_in_statement', 'amount_differs'];
+  const titles = kinds.map((kind) => renderReconciliation(recon({ flags: [flag({ kind })] })));
+  assert.match(titles[0], /Not in your records/);
+  assert.match(titles[1], /Not in the statement/);
+  assert.match(titles[2], /Amount differs/);
+});
+
+test('no flags says everything matches', () => {
+  assert.match(renderReconciliation(recon({ flags: [], matched: 3 })), /Everything matches/);
+});
+
+test('year labels name the Act, and the assessment year only where there is one', () => {
+  assert.equal(
+    yearLabel({ year: '2025-26', law: 'Income-tax Act, 1961', assessmentYear: '2026-27' }),
+    'FY 2025-26 (assessment year 2026-27), Income-tax Act, 1961',
+  );
+  assert.equal(
+    yearLabel({ year: '2026-27', law: 'Income-tax Act, 2025', assessmentYear: null }),
+    'Tax Year 2026-27, Income-tax Act, 2025',
+  );
 });

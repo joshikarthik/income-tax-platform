@@ -17,6 +17,6 @@ export async function startEngineInBrowser() {
     loadPyodide,
     indexURL: new URL('../vendor/pyodide/', import.meta.url).href,
     wheelBytes: wheel,
-    rulesJson: rules,
+    rulebookJson: rules,
   });
 }

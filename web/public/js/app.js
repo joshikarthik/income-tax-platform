@@ -1,15 +1,27 @@
 // The app's "conductor": it connects the page (HTML) to the engine, the forms and Firebase.
 // Rule of thumb used in this project: other files do the thinking; this file only wires.
 import { FIELDS, readForm } from './form.js';
-import { parseRupees } from './money.js';
-import { escapeHtml, renderComparison, renderTrace, renderWhatIf, whatIfSummary } from './view.js';
+import { paiseToPlain, parseRupees } from './money.js';
+import {
+  escapeHtml, renderComparison, renderReconciliation, renderTrace, renderWhatIf, whatIfSummary,
+  yearLabel,
+} from './view.js';
 import { startEngineInBrowser } from './engine-browser.js';
 import { pickConfig } from './firebase-config.js';
 
 // A tiny shortcut: $('save') finds the page element whose id is "save".
 const $ = (id) => document.getElementById(id);
 
-const state = { engine: null, services: null, user: null, lastRequest: null, lastReply: null };
+const DEFAULT_YEAR = '2025-26';
+const state = {
+  engine: null, services: null, user: null, lastRequest: null, lastReply: null,
+  year: DEFAULT_YEAR, years: [], lastReconciliation: null,
+};
+
+/** The entry for the year currently selected: { year, law, assessmentYear, sources }. */
+function currentYear() {
+  return state.years.find((y) => y.year === state.year);
+}
 
 /* ---------- Small helpers for showing messages ---------- */
 
@@ -86,9 +98,11 @@ function onCalculate(event) {
   const { request, errors } = readForm(readBoxes());
   showErrors(errors);
   if (Object.keys(errors).length > 0) return;
-  const reply = state.engine.calculate(request);
+  const reply = state.engine.calculate(request, state.year);
   state.lastRequest = request;
   state.lastReply = reply;
+  // Empty the old what-if answer WITHOUT say(): say('') would also set hidden = true,
+  // and the next what-if answer would then stay invisible.
   $('whatif-result').innerHTML = '';
   showReply(reply);
 }
@@ -100,7 +114,7 @@ function onWhatIf() {
   if (!parsed.ok || !state.lastReply?.ok) return;
   const deductions = { ...(state.lastRequest.deductions_paise ?? {}) };
   deductions['80C'] = (deductions['80C'] ?? 0) + parsed.paise;
-  const alternative = state.engine.calculate({ ...state.lastRequest, deductions_paise: deductions });
+  const alternative = state.engine.calculate({ ...state.lastRequest, deductions_paise: deductions }, state.year);
   $('whatif-result').innerHTML = alternative.ok
     ? renderWhatIf(whatIfSummary(state.lastReply, alternative), parsed.paise)
     : `<p class="error">${escapeHtml(alternative.error)}</p>`;
@@ -192,11 +206,14 @@ async function connectFirebase() {
     const { request, errors } = readForm(readBoxes());
     showErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    await state.services.saveYear(state.user.uid, request);
+    const entry = currentYear();
+    if (!entry) throw new Error('The tax engine is still loading. Try again in a moment.');
+    await state.services.saveYear(
+      state.user.uid, { year: entry.year, assessmentYear: entry.assessmentYear ?? entry.year }, request);
     say($('save-message'), 'Saved.');
   }));
   $('load').addEventListener('click', () => guarded($('save-message'), async () => {
-    const boxes = await state.services.loadYear(state.user.uid);
+    const boxes = await state.services.loadYear(state.user.uid, state.year);
     writeBoxes(boxes);
     showErrors({});
     say($('save-message'), Object.keys(boxes).length ? 'Loaded your saved figures.' : 'Nothing saved yet.');
@@ -206,12 +223,77 @@ async function connectFirebase() {
     guarded($('vault-message'), async () => {
       const file = $('vault-file').files[0];
       if (!file) throw new Error('Choose a file first.');
-      await state.services.uploadDocument(state.user.uid, $('vault-kind').value, file);
+      await state.services.uploadDocument(state.user.uid, $('vault-kind').value, file, state.year);
       say($('vault-message'), 'Uploaded. Its fingerprint is recorded.');
       $('vault-file').value = '';
       await refreshDocuments();
     });
   });
+}
+
+/* ---------- Choosing the year ---------- */
+
+function showYearNote() {
+  const entry = currentYear();
+  const firstSource = entry.sources?.[0];
+  $('year-note').textContent = yearLabel(entry);
+  $('rules-note').textContent = `Rules for ${yearLabel(entry)}` +
+    (firstSource ? `, first source read on ${firstSource.date_read}.` : '.') +
+    ' Surcharge, and incomes above Rs 50 lakh, are not supported yet.';
+}
+
+function setUpYearChoice() {
+  state.years = state.engine.years();
+  if (!state.years.some((y) => y.year === state.year)) state.year = state.years.at(-1).year;
+  const select = $('year');
+  select.innerHTML = state.years.map((y) =>
+    `<option value="${escapeHtml(y.year)}">${escapeHtml(y.year)}</option>`).join('');
+  select.value = state.year;
+  select.disabled = false;
+  select.addEventListener('change', () => {
+    state.year = select.value;
+    state.lastReply = null;
+    // A result for another year would be misleading, so clear it.
+    $('results').hidden = true;
+    $('explain').hidden = true;
+    $('whatif-card').hidden = true;
+    $('results-empty').hidden = false;
+    say($('results-error'), '');
+    showYearNote();
+  });
+  showYearNote();
+}
+
+/* ---------- Reconciliation ---------- */
+
+async function onReconcile() {
+  const [mine, statement] = [$('recon-mine').files[0], $('recon-statement').files[0]];
+  say($('recon-error'), '');
+  say($('recon-note'), '');
+  $('recon-result').innerHTML = '';
+  $('recon-use').hidden = true;
+  if (!mine || !statement) {
+    say($('recon-error'), 'Choose both files first: your records and the statement.', true);
+    return;
+  }
+  // file.text() reads the file's text inside the browser; nothing is sent anywhere.
+  const reply = state.engine.reconcile(await mine.text(), await statement.text());
+  if (!reply.ok) {
+    say($('recon-error'), reply.error, true);
+    return;
+  }
+  state.lastReconciliation = reply;
+  $('recon-result').innerHTML = renderReconciliation(reply);
+  $('recon-use').hidden = false;
+}
+
+function onUseStatementTotal() {
+  const reply = state.lastReconciliation;
+  if (!reply) return;
+  $('f-tds').value = paiseToPlain(reply.statement_tax_total_paise);
+  say($('recon-note'),
+    'The TDS box above now holds the statement total. Press Calculate to see the effect.');
+  $('f-tds').focus();
 }
 
 /* ---------- Start-up ---------- */
@@ -220,20 +302,17 @@ async function start() {
   buildForm();
   $('tax-form').addEventListener('submit', onCalculate);
   $('whatif-run').addEventListener('click', onWhatIf);
-
-  fetch('./rules.json').then((r) => r.json()).then((rules) => {
-    const newest = rules.sources?.[0];
-    $('rules-note').textContent = `Rules for assessment year ${rules.assessment_year}` +
-      (newest ? `, first source read on ${newest.date_read}.` : '.') +
-      ' Surcharge, and incomes above Rs 50 lakh, are not supported yet.';
-  }).catch(() => {});
+  $('recon-run').addEventListener('click', onReconcile);
+  $('recon-use').addEventListener('click', onUseStatementTotal);
 
   connectFirebase(); // runs alongside the engine start-up; neither waits for the other
 
   try {
     state.engine = await startEngineInBrowser();
     say($('engine-status'), 'Tax engine ready.');
+    setUpYearChoice();
     $('calculate').disabled = false;
+    $('recon-run').disabled = false;
   } catch (error) {
     console.error(error);
     say($('engine-status'),

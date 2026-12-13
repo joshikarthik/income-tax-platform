@@ -19,6 +19,18 @@ const assert = require('node:assert/strict');
   await page.waitForSelector('#calculate:not([disabled])', { timeout: 120000 });
   assert.match(await page.textContent('#engine-status'), /ready/);
 
+    // 0. the year choice lists both Acts; the 2025 Act has no assessment year
+  assert.deepEqual(await page.$$eval('#year option', (o) => o.map((x) => x.value)), ['2025-26', '2026-27']);
+  assert.match(await page.textContent('#year-note'), /assessment year 2026-27.*1961/);
+  await page.selectOption('#year', '2026-27');
+  assert.equal((await page.textContent('#year-note')).trim(), 'Tax Year 2026-27, Income-tax Act, 2025');
+  await page.fill('#f-salary', '15,00,000');
+  await page.click('#calculate');
+  await page.waitForSelector('#results:not([hidden])');
+  await page.selectOption('#year', '2025-26'); // changing the year clears the old result
+  assert.ok(await page.isHidden('#results'));
+  assert.ok(await page.isVisible('#results-empty'));
+
   // 1. empty state, then a plain calculation
   assert.ok(await page.isVisible('#results-empty'));
   await page.fill('#f-salary', '15,00,000');
@@ -78,6 +90,26 @@ const assert = require('node:assert/strict');
   assert.match(listText, /[0-9a-f]{12}…/);
   const saved = await page.evaluate(() => [...window.__fake.store.keys()]);
   assert.ok(saved.includes('users/uid-1/years/2025-26/entries/salary'), saved.join());
+
+    // 6b. reconciliation: choose two files, see one flag of each kind, use the statement total
+  const recon = __dirname + '/../../../data/synthetic/reconciliation/';
+  await page.click('#recon-run');
+  assert.ok(await page.isVisible('#recon-error'), 'asks for both files when none is chosen');
+  await page.setInputFiles('#recon-mine', recon + 'records-with-problems.csv');
+  await page.setInputFiles('#recon-statement', recon + 'statement-clean.csv');
+  await page.click('#recon-run');
+  await page.waitForSelector('.flag');
+  assert.equal(await page.locator('.flag').count(), 3);
+  const flagsText = await page.textContent('#recon-result');
+  assert.match(flagsText, /Not in your records/);
+  assert.match(flagsText, /Not in the statement/);
+  assert.match(flagsText, /Amount differs/);
+  await page.click('#recon-use');
+  assert.equal(await page.inputValue('#f-tds'), '129200');
+  await page.setInputFiles('#recon-mine', { name: 'bad.csv', mimeType: 'text/csv', buffer: Buffer.from('nonsense') });
+  await page.click('#recon-run');
+  await page.waitForFunction(() => document.getElementById('recon-error').textContent !== '');
+  assert.match(await page.textContent('#recon-error'), /^Your records file:/);
 
   // 7. sign-in errors are friendly; sign out hides saved-data controls
   await page.click('#sign-out');

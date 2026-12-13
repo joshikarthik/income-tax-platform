@@ -4,8 +4,6 @@ import { buildDocumentRecord } from './documents.js'; // copied from firebase/sr
 import { toEntries, fromEntries } from './form.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/12.19.0';
-export const FY = '2025-26';
-export const ASSESSMENT_YEAR = '2026-27';
 
 export async function createServices(config) {
   const [appMod, authMod, fsMod] = await Promise.all([
@@ -29,7 +27,7 @@ export async function createServices(config) {
     if (config.useEmulators) storageMod.connectStorageEmulator(storage, '127.0.0.1', 9199);
   }
 
-  const yearPath = (uid) => `users/${uid}/years/${FY}`;
+  const yearPath = (uid, year) => `users/${uid}/years/${year}`;
 
   return {
     storageEnabled: Boolean(storage),
@@ -51,11 +49,15 @@ export async function createServices(config) {
     signIn: (email, password) => authMod.signInWithEmailAndPassword(auth, email, password),
     signOut: () => authMod.signOut(auth),
 
-    /** Replace the saved figures for this year with `request`. */
-    async saveYear(uid, request) {
-      await fsMod.setDoc(fsMod.doc(db, yearPath(uid)), {
-        assessmentYear: ASSESSMENT_YEAR, status: 'draft' });
-      const entriesPath = `${yearPath(uid)}/entries`;
+    /**
+     * Replace the saved figures for one year with `request`.
+     * `assessmentYear` is stored in the field the Phase 5 rules call assessmentYear. The 2025 Act has
+     * no assessment year, so for those years the caller passes the tax year there (see ADR 0010).
+     */
+    async saveYear(uid, { year, assessmentYear }, request) {
+      await fsMod.setDoc(fsMod.doc(db, yearPath(uid, year)), {
+        assessmentYear, status: 'draft' });
+      const entriesPath = `${yearPath(uid, year)}/entries`;
       const existing = await fsMod.getDocs(fsMod.collection(db, entriesPath));
       const batch = fsMod.writeBatch(db);
       existing.forEach((d) => batch.delete(d.ref));
@@ -65,8 +67,8 @@ export async function createServices(config) {
       await batch.commit();
     },
     /** The saved figures as text for the form boxes. */
-    async loadYear(uid) {
-      const snap = await fsMod.getDocs(fsMod.collection(db, `${yearPath(uid)}/entries`));
+    async loadYear(uid, year) {
+      const snap = await fsMod.getDocs(fsMod.collection(db, `${yearPath(uid, year)}/entries`));
       return fromEntries(snap.docs.map((d) => d.data()));
     },
 
@@ -75,12 +77,12 @@ export async function createServices(config) {
       return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     },
     /** Record, upload, then mark as uploaded. The three steps match the Firestore rules. */
-    async uploadDocument(uid, kind, file) {
+    async uploadDocument(uid, kind, file, year) {
       if (!storage) throw new Error('Document storage is switched off for this project.');
       const bytes = await file.arrayBuffer();
       const docId = crypto.randomUUID();
       const record = await buildDocumentRecord({
-        uid, docId, kind, fy: FY, fileName: file.name, contentType: file.type, bytes });
+        uid, docId, kind, fy: year, fileName: file.name, contentType: file.type, bytes });
       const recordRef = fsMod.doc(db, `users/${uid}/documents/${docId}`);
       await fsMod.setDoc(recordRef, record);
       await storageMod.uploadBytes(storageMod.ref(storage, record.storagePath), bytes,
