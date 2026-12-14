@@ -7,7 +7,8 @@ import { startEngine } from '../../public/js/engine.js';
 // Needs `npm run build` first, because it uses the built wheel and rules.json.
 const wheelBytes = readFileSync(new URL('../../public/engine/taxengine.whl', import.meta.url));
 const rulebookJson = readFileSync(new URL('../../public/rules.json', import.meta.url), 'utf8');
-const engine = await startEngine({ loadPyodide, wheelBytes, rulebookJson });
+const filingJson = readFileSync(new URL('../../public/filing.json', import.meta.url), 'utf8');
+const engine = await startEngine({ loadPyodide, wheelBytes, rulebookJson, filingJson });
 const RECON = new URL('../../../data/synthetic/reconciliation/', import.meta.url);
 
 test('scenario S01 through Pyodide: 15 lakh salary', () => {
@@ -53,4 +54,33 @@ test('reconciliation through Pyodide finds one flag of each kind in the problem 
   assert.equal(reply.ok, true);
   assert.deepEqual(reply.flags.map((f) => f.kind).sort(),
     ['amount_differs', 'missing_in_records', 'missing_in_statement']);
+});
+
+test('the filing questions come from the filing rules, without repeats', () => {
+  const keys = engine.questions('2025-26').map((q) => q.key);
+  assert.ok(keys.length > 0);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.deepEqual(engine.questions('1999-00'), []);
+});
+
+test('summary through Pyodide: nine blocks, and a guide when a form fits', () => {
+  const answers = Object.fromEntries(engine.questions('2025-26').map((q) => [q.key, false]));
+  const reply = engine.summary({ salary_gross_paise: 150_000_000 }, '2025-26', answers, null);
+  assert.equal(reply.ok, true);
+  assert.equal(reply.summary.blocks.length, 9);
+  assert.ok(reply.guide);
+  assert.ok(reply.guide.steps.length > 0);
+});
+
+test('summary without answers gives no form, no guide', () => {
+  const reply = engine.summary({ salary_gross_paise: 150_000_000 }, '2025-26', {}, null);
+  assert.equal(reply.ok, true);
+  assert.equal(reply.summary.form, null);
+  assert.equal(reply.guide, null);
+});
+
+test('summary for an unknown year is reported, not thrown', () => {
+  const reply = engine.summary({}, '1999-00', {}, null);
+  assert.equal(reply.ok, false);
+  assert.match(reply.error, /no rules for 1999-00/);
 });

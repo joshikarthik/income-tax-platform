@@ -3,8 +3,8 @@
 import { FIELDS, readForm } from './form.js';
 import { paiseToPlain, parseRupees } from './money.js';
 import {
-  escapeHtml, renderComparison, renderReconciliation, renderTrace, renderWhatIf, whatIfSummary,
-  yearLabel,
+  escapeHtml, renderComparison, renderGuide, renderReconciliation, renderSummary, renderTrace,
+  renderWhatIf, whatIfSummary, yearLabel,
 } from './view.js';
 import { startEngineInBrowser } from './engine-browser.js';
 import { pickConfig } from './firebase-config.js';
@@ -253,6 +253,10 @@ function setUpYearChoice() {
   select.addEventListener('change', () => {
     state.year = select.value;
     state.lastReply = null;
+    buildQuestions();
+    $('summary-result').innerHTML = '';
+    $('guide-result').innerHTML = '';
+    $('summary-print').hidden = true;
     // A result for another year would be misleading, so clear it.
     $('results').hidden = true;
     $('explain').hidden = true;
@@ -296,6 +300,54 @@ function onUseStatementTotal() {
   $('f-tds').focus();
 }
 
+/* ---------- Return-ready summary ---------- */
+
+// Builds one yes/no pair of radio buttons per question the filing rules ask for the chosen year.
+function buildQuestions() {
+  const box = $('summary-questions');
+  const questions = state.engine.questions(state.year);
+  box.innerHTML = '<legend>About your year</legend>' + questions.map((q, i) =>
+    `<div class="question" role="group" aria-labelledby="q-${i}">` +
+    `<span id="q-${i}">${escapeHtml(q.question)}</span>` +
+    `<label><input type="radio" name="q-${escapeHtml(q.key)}" value="yes"> Yes</label>` +
+    `<label><input type="radio" name="q-${escapeHtml(q.key)}" value="no"> No</label></div>`).join('');
+}
+
+// Only questions that have been answered are sent; the engine treats a missing answer as "not yet".
+function readAnswers() {
+  const answers = {};
+  for (const q of state.engine.questions(state.year)) {
+    const chosen = document.querySelector(`input[name="q-${q.key}"]:checked`);
+    if (chosen) answers[q.key] = chosen.value === 'yes';
+  }
+  return answers;
+}
+
+function onSummary() {
+  say($('summary-error'), '');
+  $('summary-result').innerHTML = '';
+  $('guide-result').innerHTML = '';
+  $('summary-print').hidden = true;
+  const { request, errors } = readForm(readBoxes());
+  showErrors(errors);
+  if (Object.keys(errors).length > 0) {
+    say($('summary-error'), 'Fix the figures in the calculator above first.', true);
+    return;
+  }
+  const rec = state.lastReconciliation;
+  const note = rec
+    ? { matched: rec.matched, flags: rec.flags.length, statement_tax_total_paise: rec.statement_tax_total_paise }
+    : null;
+  const reply = state.engine.summary(request, state.year, readAnswers(), note);
+  if (!reply.ok) {
+    say($('summary-error'), reply.error, true);
+    return;
+  }
+  $('summary-result').innerHTML = renderSummary(reply.summary);
+  $('guide-result').innerHTML = renderGuide(reply.guide);
+  $('summary-print').hidden = false;
+}
+
 /* ---------- Start-up ---------- */
 
 async function start() {
@@ -304,6 +356,8 @@ async function start() {
   $('whatif-run').addEventListener('click', onWhatIf);
   $('recon-run').addEventListener('click', onReconcile);
   $('recon-use').addEventListener('click', onUseStatementTotal);
+  $('summary-run').addEventListener('click', onSummary);
+  $('summary-print').addEventListener('click', () => window.print());
 
   connectFirebase(); // runs alongside the engine start-up; neither waits for the other
 
@@ -313,6 +367,8 @@ async function start() {
     setUpYearChoice();
     $('calculate').disabled = false;
     $('recon-run').disabled = false;
+    $('summary-run').disabled = false;
+    buildQuestions();
   } catch (error) {
     console.error(error);
     say($('engine-status'),

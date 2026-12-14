@@ -115,3 +115,49 @@ export function renderReconciliation(reply) {
   return `<p class="verdict" role="status">${count} ${count === 1 ? 'thing needs' : 'things need'} ` +
     `your attention.</p>${summary}<ul class="flags">${reply.flags.map(renderFlag).join('')}</ul>`;
 }
+
+function renderSummaryLine(line) {
+  const value = line.paise !== null && line.paise !== undefined
+    ? formatInr(line.paise)
+    : (line.text ?? '');
+  return `<tr><th scope="row">${escapeHtml(line.label)}</th><td>${escapeHtml(value)}</td></tr>`;
+}
+
+/** The nine-block return-ready summary, as HTML. Every piece of text is escaped. */
+export function renderSummary(summary) {
+  const form = summary.form
+    ? `Form to use: ${escapeHtml(summary.form)}`
+    : 'No form from this tool fits your answers';
+  const warnings = summary.warnings.length === 0 ? '' :
+    `<ul class="warnings">${summary.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
+  const blocks = summary.blocks.map((block) =>
+    `<section class="block"><h3>${escapeHtml(block.title)}</h3>` +
+    `<table class="results"><tbody>${block.lines.map(renderSummaryLine).join('')}</tbody></table></section>`,
+  ).join('');
+  return `<p class="verdict" role="status">${form} (${escapeHtml(summary.income_year)}, ` +
+    `${escapeHtml(summary.regime)} regime)</p>${warnings}${blocks}`;
+}
+
+/** The guided filing document, as HTML. A null guide explains why there is none. */
+export function renderGuide(guide) {
+  if (!guide) {
+    return '<p class="muted">There is no filing guide yet: no return form was chosen, or ' +
+      'no guide has been written for it.</p>';
+  }
+  const notices = `<div class="notices" role="note">${guide.notices
+    .map((n) => `<p>${escapeHtml(n)}</p>`).join('')}</div>`;
+  const steps = guide.steps.map((step, index) =>
+    `<li class="guide-step"><h4>Step ${index + 1}: ${escapeHtml(step.title)}</h4>` +
+    `<p><strong>Portal screen:</strong> ${escapeHtml(step.screen)}</p>` +
+    `<p>${escapeHtml(step.instruction)}</p>` +
+    (step.fields.length === 0 ? '' :
+      '<table class="results"><tbody>' + step.fields.map((f) =>
+        `<tr><th scope="row">${escapeHtml(f.portal_label)}</th><td>${escapeHtml(f.value)}</td></tr>`,
+      ).join('') + '</tbody></table>') +
+    `<p class="check"><strong>Check:</strong> ${escapeHtml(step.check)}</p></li>`,
+  ).join('');
+  return `${notices}<h3>Guided filing: ${escapeHtml(guide.form)}, ${escapeHtml(guide.income_year)}</h3>` +
+    `<p class="muted">Based on the department's manual (${escapeHtml(guide.manual_link)}), ` +
+    `read on ${escapeHtml(guide.manual_date_read)}. The portal may have changed since.</p>` +
+    `<ol class="guide">${steps}</ol>`;
+}

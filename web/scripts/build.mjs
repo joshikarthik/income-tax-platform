@@ -1,5 +1,6 @@
 // Prepares everything the web app needs that is not hand-written:
 //   public/rules.json          the tax rules, validated, as JSON
+//   public/filing.json         filing rules and filing flows, validated, as JSON
 //   public/engine/taxengine.whl the Python engine, packaged as a wheel
 //   public/vendor/pyodide/     Python-in-the-browser, copied from node_modules
 //   public/js/documents.js     a copy of firebase/src/documents.mjs (tested there)
@@ -22,6 +23,11 @@ function run(command, args, cwd) {
 // 1. Rules: every year in the rules folder, validated like the engine tests do, as one JSON file.
 run('uv', ['run', 'python', '-m', 'taxengine.export_rules',
   join(root, 'rules'), join(publicDir, 'rules.json')], engineDir);
+
+// 1b. Filing rules (which return form, rounding) and the filing flows, validated, as one JSON file.
+run('uv', ['run', 'python', '-m', 'taxengine.export_rules', '--filing',
+  join(root, 'rules', 'filing-rules.yaml'), join(root, 'docs', 'filing-flow'),
+  join(publicDir, 'filing.json')], engineDir);
 
 // 2. Engine wheel.
 const wheelDir = join(publicDir, 'engine');
