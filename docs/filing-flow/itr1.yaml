@@ -1,0 +1,136 @@
+# ITR-1 (SAHAJ) guided filing flow, AY 2026-27 (FY 2025-26, Income-tax Act 1961).
+# Screen names come from the manual text. The manual shows the boxes only as screenshots,
+# so portal_label values are the line labels of the notified form (CBDT Notification
+# 45/2026) except the two that the manual itself words ("Assessment Year" and the
+# regime question). Confirm each label on screen at the first real filing.
+form: ITR-1
+manual:
+  link: "https://www.incometax.gov.in/iec/foportal/newdownloads/itr/itr-UM"
+  date_read: "2026-12-14"
+steps:
+  - title: "Sign in"
+    screen: "Login"
+    instruction: "Open the e-Filing portal and log in with your user ID and password. Keep your chosen verification method (Aadhaar OTP, net banking or demat EVC, or DSC) ready for the last step."
+    check: "You reach your dashboard and can see the e-File menu."
+
+  - title: "Pick the year and mode"
+    screen: "File Income Tax Return"
+    instruction: "Go to e-File, then Income Tax Returns, then File Income Tax Return. Select the assessment year, choose Online as the mode of filing and click Continue; if an unfinished return exists, choose Resume Filing or Start New Filing."
+    check: "The assessment year on screen equals the Assessment year line of your summary and the mode shows Online."
+    fields:
+      - portal_label: "Assessment Year"
+        key: assessment_year
+
+  - title: "Pick status and form"
+    screen: "File Income Tax Return"
+    instruction: "Select your status (Individual) and click Proceed, then choose ITR-1 from the form drop-down and click Proceed with ITR-1."
+    check: "The next page lists the documents needed for ITR-1, and the form named on screen equals the Form to use line of your summary."
+
+  - title: "Documents and reason"
+    screen: "Let’s Get Started"
+    instruction: "Read the list of documents needed and click Let’s Get Started. Tick the checkbox that matches your reason for filing and click Continue."
+    check: "The first section of the form, Personal Information, opens."
+
+  - title: "Personal details and regime"
+    screen: "Personal Information"
+    instruction: "Review the pre-filled profile, contact and bank details and correct those the form lets you edit. Leave the regime question at No to use the new regime, or select Yes to opt out and use the old regime, matching your summary, then click Confirm."
+    check: "The regime answer agrees with the Regime used for this summary line of your summary; the Total tax (new regime), Total tax (old regime) and Saving by the cheaper regime lines show the comparison behind that choice."
+    fields:
+      - portal_label: "If you want to opt out of New Tax Regime (No = new regime, Yes = old regime)"
+        key: regime_chosen
+
+  - title: "Salary income"
+    screen: "Gross Total Income"
+    instruction: "In the Income from Salary part, compare the pre-filled figures with your Form 16 and correct them so the gross salary, the standard deduction and the salary income match your summary. Do not click Confirm yet; do that after the last part of this section."
+    check: "Income chargeable under the head Salaries equals the Salary income line and the standard deduction equals the Standard deduction line."
+    fields:
+      - portal_label: "Gross Salary (ia + ib + ic)"
+        key: salary_gross
+      - portal_label: "Standard deduction u/s 16(ia)"
+        key: standard_deduction
+      - portal_label: "Income chargeable under the head ‘Salaries’"
+        key: salary_income
+
+  - title: "House property income"
+    screen: "Gross Total Income"
+    instruction: "Add up to two properties (let out, self-occupied or deemed let out) with rent, tax paid to local authorities and interest on borrowed capital. Your summary has no house-property line, so these figures must come from your own documents; leave the part empty if you own no property."
+    check: "The total for the House Property head equals the figure you worked out from your own documents, or is zero if you have none."
+
+  - title: "Other sources income"
+    screen: "Gross Total Income"
+    instruction: "In Income from Other Sources, add each item by its nature (savings interest, deposit interest, dividend and so on) so they add up to the other income of your summary. For dividends the form asks for a quarter-wise break-up."
+    check: "The total for Income from Other Sources equals the Other income line of your summary."
+    fields:
+      - portal_label: "Income from Other Sources"
+        key: other_income
+
+  - title: "Long-term gain on listed shares"
+    screen: "Gross Total Income"
+    instruction: "Under the long-term capital gains u/s 112A part, enter the total sale consideration and the total cost of acquisition so the gain equals your summary. ITR-1 takes only this kind of gain, up to Rs 1.25 lakh, so the Short-term gains, listed equity line of your summary must be zero; if it is not, ITR-1 is the wrong form."
+    check: "The gain on screen equals the Long-term gains, listed equity line, is not above Rs 1,25,000, and is shown as not chargeable to income-tax. Click Confirm for the section now."
+    fields:
+      - portal_label: "Long term capital gains as per sec 112A"
+        key: ltcg_equity
+
+  - title: "Deductions"
+    screen: "Total Deductions"
+    instruction: "Add each Chapter VI-A deduction from your own proofs, picking the exact section or clause from the drop-down. Under the new regime only the employer NPS deduction 80CCD(2) and 80CCH are shown, so 80C and 80D appear only if you opted out to the old regime. Click Confirm at the end."
+    check: "Total deductions equals the Total deductions allowed line and each section amount equals its deduction line in your summary."
+    fields:
+      - portal_label: "80C"
+        key: deduction_80C
+      - portal_label: "80D"
+        key: deduction_80D
+      - portal_label: "80CCD(2)"
+        key: deduction_80CCD2
+      - portal_label: "Total deductions"
+        key: deductions_total
+
+  - title: "Taxes already paid"
+    screen: "Tax Paid"
+    instruction: "Confirm the TDS and TCS entries against your Form 26AS or AIS, and enter the advance tax and self-assessment tax challans. Self-assessment tax has no summary line, so take it from your challans. Click Confirm at the end."
+    check: "Total taxes paid equals the Total taxes already paid line, and the TDS credit claimed equals the Tax deducted at source (TDS) line of your summary."
+    fields:
+      - portal_label: "TDS/TCS credit out of (6) claimed this Year"
+        key: tds
+      - portal_label: "Tax paid"
+        key: advance_tax
+      - portal_label: "Total Taxes Paid"
+        key: taxes_paid
+
+  - title: "Compare the tax computation"
+    screen: "Total Tax Liability"
+    instruction: "Read the computation the portal built from your confirmed sections and compare it line by line with your summary. If a line differs, go back to the section that feeds it rather than trying to edit the result. Interest and fees for late filing would change the payable amount; your summary assumes none."
+    check: "Total income, slab tax, rebate, tax after rebate, cess and total tax match your summary (the portal may show rounded rupee values), and exactly one of amount payable or refund is non-zero, matching your payable or refund line."
+    fields:
+      - portal_label: "Total Income (B4-C1)"
+        key: taxable_income_rounded
+      - portal_label: "Tax payable on total income"
+        key: slab_tax
+      - portal_label: "Rebate u/s 87A"
+        key: rebate
+      - portal_label: "Tax after Rebate"
+        key: tax_after_rebate
+      - portal_label: "Health and education Cess @ 4% on D3"
+        key: cess
+      - portal_label: "Total Tax and Cess"
+        key: total_tax
+      - portal_label: "Amount payable"
+        key: payable
+      - portal_label: "Refund"
+        key: refund
+
+  - title: "Pay any tax due"
+    screen: "e-Pay Tax"
+    instruction: "Click Proceed to Verification. If tax is payable you will see Pay Now and Pay Later; choose Pay Now (recommended), continue to e-Pay Tax, pay, then click Back to Return Filing. If nothing is payable or you get a refund, you go straight to the preview page."
+    check: "After paying, a success message appears with the option to go back to return filing; if nothing was payable, the Preview and Submit Your Return page opens directly."
+
+  - title: "Preview and validate"
+    screen: "Preview and Submit Your Return"
+    instruction: "Tick the declaration checkbox and click Proceed to Validation, leaving the tax return preparer boxes blank if you used none. When internal validation passes click Preview, then Proceed to Validation again for the upload-level check."
+    check: "Both validations pass without an error list; if errors are listed, correct the form section named in the error and try again."
+
+  - title: "Verify the return"
+    screen: "Complete your Verification"
+    instruction: "After upload-level validation passes click Proceed to Verification, choose e-Verify Now, then pick your method on the e-Verify page and continue. Verify within 30 days of uploading, otherwise the return is treated as invalid."
+    check: "A success message shows a Transaction ID and an Acknowledgement Number, and a confirmation reaches your registered mobile number and email."

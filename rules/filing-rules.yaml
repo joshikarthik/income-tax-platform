@@ -1,0 +1,70 @@
+# Filing rules. Every value comes from the department's own documents (read 2026-12-13).
+# Amounts are in paise. null means there is no limit.
+# Status of everything below: single-source (one official document per figure).
+#
+# Not yet read, so treat the form text as not final until you have:
+#   - the corrigenda to the ITR-1 and ITR-2 forms that the portal says were issued in April 2026
+#   - Rule 12 of the Income-tax Rules, 1962, which the forms refer to for eligibility
+#
+# Tax Year 2026-27 is deliberately absent: no ITR-1 or ITR-2 form for it was found on the
+# department's pages on 2026-12-13. Add a "2026-27" block (same shape as below) only when the
+# department publishes the forms. Until then the real-file test that every rule year has
+# filing rules stays red on purpose.
+
+years:
+  "2025-26":
+    sources:
+      - figure: "ITR-1 eligibility header: total income up to 50 lakh, long-term gains under 112A up to 1.25 lakh, listed capital-gain types, knock-out conditions (Notification 45/2026)"
+        link: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf"
+        date_read: "2026-12-13"
+      - figure: "ITR-1 validation rules AY 2026-27 (rules 29, 117, 217). Note: the form says Total Income includes 112A gains, but rule 117 tests total income excluding 112A gains against 50 lakh. Settle with a real file."
+        link: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf"
+        date_read: "2026-12-13"
+      - figure: "ITR-2 FAQs: no income limit, all capital gains allowed, business/profession income and firm remuneration rule ITR-2 out"
+        link: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs"
+        date_read: "2026-12-13"
+      - figure: "TO VERIFY: rounding to the nearest multiple of ten rupees, from the AY 2018-19 ITR-2 instructions (older year; sections 288A and 288B not opened; no AY 2026-27 instruction found)"
+        link: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2020-07/Instructions_ITR_2_AY_2018-19.pdf"
+        date_read: "2026-12-13"
+    rounding:
+      income_step_paise: 1000
+      tax_step_paise: 1000
+    forms:
+      ITR-1:
+        max_total_income_paise: 500000000
+        max_ltcg_equity_paise: 12500000
+        allows_stcg_equity: false
+        # Total income and 112A long-term gains are checked from your figures, so they are
+        # not asked as questions. Short-term listed-equity gains are also checked from figures.
+        disqualifiers:
+          - key: not_resident_or_rnor
+            question: "Were you a non-resident, or resident but not ordinarily resident, this year?"
+          - key: has_other_capital_gains
+            question: "Do you have any capital gain other than listed-equity gains, for example from property, gold or unlisted shares?"
+          - key: has_business_or_profession_income
+            question: "Do you have business or professional income?"
+          - key: more_than_two_house_properties
+            question: "Do you have income from more than two house properties?"
+          - key: agri_income_over_5000
+            question: "Is your agricultural income above Rs 5,000?"
+          - key: is_company_director
+            question: "Are you a director in a company?"
+          - key: holds_unlisted_equity
+            question: "Did you hold unlisted equity shares at any time in the year?"
+          - key: tds_194n_deducted
+            question: "Was TDS deducted on you under section 194N?"
+          - key: esop_tax_deferred
+            question: "Is tax deferred on an ESOP you received?"
+          - key: has_foreign_assets
+            question: "Do you have assets, including a financial interest in any entity, outside India?"
+          - key: wants_loss_carry_forward_or_setoff
+            question: "Do you need to carry forward a loss, or set one off beyond the house-property limit of Rs 2,00,000?"
+      ITR-2:
+        max_total_income_paise: null
+        max_ltcg_equity_paise: null
+        allows_stcg_equity: true
+        disqualifiers:
+          - key: has_business_or_profession_income
+            question: "Do you have business or professional income?"
+          - key: has_firm_pay_taxed_as_business_income
+            question: "Do you have interest, salary, bonus, commission or remuneration from a firm that is taxed as business income?"

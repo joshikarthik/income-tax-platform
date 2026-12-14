@@ -1,0 +1,115 @@
+# ITR-2 guided filing flow, AY 2026-27 (FY 2025-26, Income-tax Act 1961).
+# Screen names come from the manual text. The manual shows the boxes only as screenshots
+# and gives no box labels, so the only fields below are the two whose wording the manual
+# itself gives. Add portal_label entries for the other figures after reading the
+# notified ITR-2 form or the screens at the first real filing.
+form: ITR-2
+manual:
+  link: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-2-online/itr-2-UM"
+  date_read: "2026-12-14"
+steps:
+  - title: "Sign in"
+    screen: "Login"
+    instruction: "Open the e-Filing portal and log in with your user ID and password. Keep your chosen verification method (Aadhaar OTP, net banking or demat EVC, or DSC) ready for the last step."
+    check: "You reach your dashboard and can see the e-File menu."
+
+  - title: "Pick the year and mode"
+    screen: "File Income Tax Return"
+    instruction: "Go to e-File, then Income Tax Returns, then File Income Tax Return. Select the assessment year and choose Online as the mode of filing, then click Continue; if an unfinished return exists, choose Resume Filing or Start New Filing."
+    check: "The assessment year on screen equals the Assessment year line of your summary and the mode shows Online."
+    fields:
+      - portal_label: "Assessment Year"
+        key: assessment_year
+
+  - title: "Pick status and form"
+    screen: "File Income Tax Return"
+    instruction: "Select your status and click Proceed. Choose I know which ITR Form I need to file, pick ITR-2 from the drop-down and click Proceed with ITR; if unsure, choose Help me decide which ITR Form to file and answer its questions."
+    check: "The next page lists the documents needed for ITR-2, and the form named on screen equals the Form to use line of your summary."
+
+  - title: "Documents list"
+    screen: "Let’s Get Started"
+    instruction: "Read the list of documents needed and click Let’s Get Started."
+    check: "The form opens at Part A General."
+
+  - title: "General details and regime"
+    screen: "Part A General"
+    instruction: "Verify the pre-filled personal, contact and bank details; contact details, filing status, residential status and bank details can be edited here. Leave the regime question at No for the new regime, or select Yes to opt out and use the old regime, matching your summary, then click Confirm."
+    check: "The regime answer agrees with the Regime used for this summary line of your summary; the Total tax (new regime), Total tax (old regime) and Saving by the cheaper regime lines show the comparison behind that choice."
+    fields:
+      - portal_label: "If you want to opt out of New Tax Regime (No = new regime, Yes = old regime)"
+        key: regime_chosen
+
+  - title: "Salary income"
+    screen: "Schedule Salary"
+    instruction: "Enter the salary, exempt allowances and section 16 deduction so that the gross salary, the standard deduction and the salary income match the Gross salary, Standard deduction and Salary income lines of your summary. Read each box label on screen, then click Confirm."
+    check: "The salary income shown at the end of the schedule equals the Salary income line of your summary."
+
+  - title: "House property income"
+    screen: "Schedule House Property"
+    instruction: "Add each property (self-occupied, let out or deemed let out) with co-owner and tenant details, rent and interest from your own documents. Your summary has no house-property line, so these figures come from your own records; leave the schedule empty if you own no property."
+    check: "The house-property income shown equals the figure you worked out from your own documents, or is zero if you have none."
+
+  - title: "Capital gains"
+    screen: "Schedule CG – Capital Gains"
+    instruction: "Enter your short-term and long-term gains or losses by type of asset, so the listed-equity gains match the Short-term gains, listed equity and Long-term gains, listed equity lines of your summary. Land and buildings must be entered one by one, asset by asset."
+    check: "The short-term and long-term totals for listed equity equal the Short-term gains, listed equity and Long-term gains, listed equity lines of your summary."
+
+  - title: "Listed-share details"
+    screen: "Schedule 112A and Schedule-115AD(1)(iii) proviso"
+    instruction: "Under Schedule 112A, enter the sales of equity shares and equity-oriented fund units on which securities transaction tax was paid. Shares bought on or before 31 January 2018 need scrip-wise details of each transfer; Schedule 115AD is for non-residents and is not used by a resident."
+    check: "The long-term gain computed in Schedule 112A equals the Long-term gains, listed equity line of your summary."
+
+  - title: "Other sources income"
+    screen: "Schedule Other Sources"
+    instruction: "Enter each item of other income (interest, dividend and so on), including any income charged at special rates, so the normal-rate items add up to the other income of your summary."
+    check: "The total of Schedule Other Sources for normal-rate income equals the Other income line of your summary."
+
+  - title: "Loss adjustment"
+    screen: "Schedule Current Year’s Loss Adjustment (CYLA)"
+    instruction: "Look at this schedule and then at Schedule Brought Forward Loss Adjustment (BFLA) and Schedule Carry Forward Losses (CFL); they are computed from what you entered, and you only add details if you have losses."
+    check: "If you have no losses, all three schedules show nothing to set off or carry forward; if you do, the carried-forward amounts match your own loss records."
+
+  - title: "Deductions"
+    screen: "Schedule VI-A"
+    instruction: "Add each deduction from your own proofs. Under the new regime only the employer NPS deduction 80CCD(2) and 80CCH are enabled, so 80C and 80D are available only if you opted out to the old regime. Click Confirm at the end."
+    check: "The total deductions equal the Total deductions allowed line of your summary, and each section amount equals its deduction line."
+
+  - title: "Check special-rate income"
+    screen: "Schedule SI"
+    instruction: "Read the income that the portal charges at special rates; it is taken from the other schedules, so nothing is entered here. Compare it with the short-term and long-term gains you entered."
+    check: "The income taxed at special rates agrees with your capital-gains figures, and the tax on it agrees with the Tax on capital gains line of your summary."
+
+  - title: "Conditional schedules"
+    screen: "Schedule FA"
+    instruction: "Fill Schedule FA only if you have foreign assets or foreign income as a resident, and Schedule AL only if your total income exceeds Rs 1 crore. Leave schedules such as PTI, FSI, TR, AMT and AMTC alone unless they apply to you."
+    check: "Schedule AL is filled only if your Total income (exact) is above Rs 1 crore, and Schedule FA only if you can name a foreign asset or income from your own records."
+
+  - title: "Check total income"
+    screen: "Part B – Total Income (TI)"
+    instruction: "Read the total income the portal built from all your schedules and compare it with your summary."
+    check: "The total income equals the Total income for the return (rounded) line of your summary (the Total income (exact) line before rounding to the nearest Rs 10)."
+
+  - title: "Taxes already paid"
+    screen: "Tax Paid"
+    instruction: "Verify the TDS on salary, TDS on other income, TCS, advance tax and self-assessment tax against your Form 26AS or AIS and your challans. Self-assessment tax has no summary line, so take it from your challans."
+    check: "Total taxes paid equals the Total taxes already paid line, and the TDS claimed equals the Tax deducted at source (TDS) line of your summary."
+
+  - title: "Compare the tax computation"
+    screen: "Part B-TTI"
+    instruction: "Read the tax computation and compare it line by line with your summary: slab tax, special-rate tax, rebate, tax after rebate, cess and total tax. If a line differs, go back to the schedule that feeds it; interest and fees for late filing would change the payable amount, and your summary assumes none."
+    check: "Slab tax, special-rate tax, rebate, tax after rebate, cess and total tax match your summary (the portal may show rounded rupee values), and your payable or refund line matches the amount shown."
+
+  - title: "Pay any tax due"
+    screen: "e-Pay Tax"
+    instruction: "If tax is payable, choose Pay Now (recommended), continue to e-Pay Tax, pay, then click Return to Filing. If nothing is payable or you get a refund, click Confirm in Part B-TTI and move on."
+    check: "After paying, a success message appears with a Return to Filing button; if nothing was payable you moved on without a payment screen."
+
+  - title: "Preview and validate"
+    screen: "Preview and Submit Your Return"
+    instruction: "Click Proceed to Verification, then on this page enter the place, tick the declaration checkbox and click Proceed to Validation, leaving the tax return preparer boxes blank if you used none. When internal validation passes click Preview, then Proceed to Validation again for the upload-level check."
+    check: "Both validations pass without an error list; if errors are listed, correct the schedule named in the error and try again."
+
+  - title: "Verify the return"
+    screen: "Complete your Verification"
+    instruction: "After upload-level validation passes click Proceed to Verification, choose e-Verify Now (the recommended option) and continue with your chosen method. Verify within 30 days of uploading."
+    check: "A success message shows a Transaction ID and an Acknowledgment Number, and a confirmation reaches your registered mobile number and email."
