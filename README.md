@@ -59,8 +59,7 @@ one implementation of the tax logic, tested once.
 ## How it is tested
 
 - Engine: pytest, including property-based tests (Hypothesis) and boundary tests just under
-  and just over each form limit. One test stays red on purpose until forms for Tax Year
-  2026-27 are published.
+  and just over each form limit. One test is marked as an expected failure until forms for Tax Year 2026-27 are published.
 - Test scenarios were checked against the department's own calculator.
 - Web: unit tests, tests that run the real Python engine in Pyodide under Node, and a
   click-through test in a real Chromium browser that includes a phone-width check.
@@ -130,8 +129,7 @@ npm run emulators
 npm run seed
 ```
 
-One engine test is expected to fail until the department publishes forms for Tax Year
-2026-27 (see Limits).
+One engine test is marked as an expected failure until the department publishes forms for Tax Year 2026-27 (see Limits).
 
 ## Safety rules for this repository
 
