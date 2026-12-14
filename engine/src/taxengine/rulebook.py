@@ -10,7 +10,7 @@ from pathlib import Path
 
 from taxengine.rules import RulesError, RuleSet, load_rules
 
-NOT_A_RULE_FILE = {"section-map.yaml"}
+NOT_A_RULE_FILE = {"section-map.yaml", "filing-rules.yaml"}
 
 
 class UnknownYearError(ValueError):

@@ -111,6 +111,23 @@ const assert = require('node:assert/strict');
   await page.waitForFunction(() => document.getElementById('recon-error').textContent !== '');
   assert.match(await page.textContent('#recon-error'), /^Your records file:/);
 
+  // 6c. return-ready summary: nine blocks, then a guide once every question is answered
+  await page.fill('#f-salary', '1500000');
+  await page.click('#summary-run');
+  await page.waitForSelector('#summary-result .block');
+  assert.equal(await page.locator('#summary-result .block').count(), 9);
+  assert.match(await page.textContent('#summary-result'), /No form from this tool fits/);
+  assert.match(await page.textContent('#guide-result'), /no filing guide yet/);
+  for (const name of await page.$$eval('#summary-questions input[value="no"]', (els) => els.map((e) => e.name))) {
+    await page.check(`input[name="${name}"][value="no"]`);
+  }
+  await page.click('#summary-run');
+  await page.waitForSelector('#guide-result .guide-step');
+  assert.match(await page.textContent('#summary-result'), /Form to use: ITR-/);
+  assert.match(await page.textContent('#guide-result'), /not tax advice/i);
+  assert.ok(await page.isVisible('#summary-print'));
+
+
   // 7. sign-in errors are friendly; sign out hides saved-data controls
   await page.click('#sign-out');
   await page.waitForSelector('#auth-form:not([hidden])');

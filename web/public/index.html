@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
 </head>
 <body>
   <a class="skip-link" href="#calculator">Skip to the calculator</a>
@@ -103,7 +104,19 @@
       <button class="button secondary" type="button" id="whatif-run">Show the difference</button>
       <div id="whatif-result" aria-live="polite"></div>
     </section>
-
+    <section class="card" id="summary-card" aria-labelledby="summary-title">
+      <h2 id="summary-title">Return-ready summary</h2>
+      <p class="notice" role="note">This is not tax advice. You file your own return on the
+        department's portal; this tool files nothing.</p>
+      <p class="muted">Answer the questions below. They decide which return form can be used.
+        The summary uses the figures from the Calculate button above.</p>
+      <fieldset id="summary-questions"><legend>About your year</legend></fieldset>
+      <button class="button" type="button" id="summary-run" disabled>Prepare summary</button>
+      <p id="summary-error" class="status problem" role="alert" hidden></p>
+      <div id="summary-result" aria-live="polite"></div>
+      <div id="guide-result"></div>
+      <button class="button secondary" type="button" id="summary-print" hidden>Print or save as PDF</button>
+    </section>    
     <section class="card" id="vault" aria-labelledby="vault-title" hidden>
       <h2 id="vault-title">Document vault</h2>
       <p class="muted">Each file gets a fingerprint (SHA-256) so you can prove later that it has not changed.

@@ -1,0 +1,9 @@
+/* Used only when printing or saving as PDF: show the summary and the guide, hide the rest. */
+@media print {
+  body { background: #fff; color: #000; }
+  .card { display: none; }
+  #summary-card { display: block; border: 0; box-shadow: none; }
+  #summary-card button, #summary-card fieldset, #summary-card .muted:first-of-type { display: none; }
+  .block, .guide-step { break-inside: avoid; }
+  a { color: #000; }
+}

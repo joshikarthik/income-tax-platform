@@ -9,9 +9,13 @@ import json
 from dataclasses import asdict, fields
 from typing import Any
 
+from taxengine.filing_rules import load_filing_data
+from taxengine.flow import Flow, load_flow_data
+from taxengine.guide import build_guide
 from taxengine.pipeline import RegimeResult, TaxpayerInputs, compare_regimes
 from taxengine.reconcile import CreditRow, parse_rows, reconcile
-from taxengine.rules import load_rules_data
+from taxengine.rules import RulesError, load_rules_data
+from taxengine.summary import ReconciliationNote, build_summary
 
 _INT_FIELDS = {f.name for f in fields(TaxpayerInputs) if f.name != "deductions_paise"}
 
@@ -91,3 +95,69 @@ def _read_side(label: str, text: str) -> list[CreditRow]:
         return parse_rows(text)
     except ValueError as error:
         raise ValueError(f"{label}: {error}") from error
+
+
+def _answers(answers_json: str) -> dict[str, bool]:
+    try:
+        raw = json.loads(answers_json)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"The answers are not valid JSON: {error}") from error
+    if not isinstance(raw, dict) or not all(isinstance(v, bool) for v in raw.values()):
+        raise ValueError("The answers must be an object of yes/no values")
+    return {str(key): value for key, value in raw.items()}
+
+
+def _note(reconciliation_json: str) -> ReconciliationNote | None:
+    if not reconciliation_json:
+        return None
+    raw = json.loads(reconciliation_json)
+    return ReconciliationNote(
+        matched=_whole_paise(raw["matched"], "matched"),
+        flags=_whole_paise(raw["flags"], "flags"),
+        statement_tax_total_paise=_whole_paise(
+            raw["statement_tax_total_paise"], "statement_tax_total_paise"
+        ),
+    )
+
+
+def summary_json(
+    request: str,
+    rules_json: str,
+    filing_json: str,
+    answers_json: str,
+    reconciliation_json: str = "",
+) -> str:
+    """Build the return-ready summary and the filing guide. Never raises."""
+    try:
+        rules = load_rules_data(json.loads(rules_json))
+        filing_raw = json.loads(filing_json)
+        filing = load_filing_data(filing_raw["rules"])
+        if rules.income_year not in filing:
+            raise RulesError(f"no filing rules for income year {rules.income_year}")
+        flows: dict[str, Flow] = {
+            name: load_flow_data(raw) for name, raw in filing_raw["flows"].items()
+        }
+        summary = build_summary(
+            _parse_inputs(request),
+            rules,
+            filing[rules.income_year],
+            _answers(answers_json),
+            _note(reconciliation_json),
+        )
+        guide = build_guide(summary, flows)
+    except (ValueError, KeyError) as error:  # RulesError is a ValueError
+        return json.dumps({"ok": False, "error": str(error)})
+    return json.dumps(
+        {
+            "ok": True,
+            "summary": {
+                "income_year": summary.income_year,
+                "form": summary.form,
+                "regime": summary.regime,
+                "blocks": [asdict(block) for block in summary.blocks],
+                "warnings": list(summary.warnings),
+                "checks": [asdict(check) for check in summary.form_choice.checks],
+            },
+            "guide": asdict(guide) if guide else None,
+        }
+    )

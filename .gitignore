@@ -233,6 +233,7 @@ storage-debug.log
 web/public/engine/
 web/public/vendor/
 web/public/rules.json
+web/public/filing.json
 web/public/js/documents.js
 web/tests/e2e/screenshot.png
 

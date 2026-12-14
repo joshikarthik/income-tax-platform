@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  escapeHtml, renderComparison, renderTrace, renderWhatIf, whatIfSummary, renderReconciliation, yearLabel
+  escapeHtml, renderComparison, renderTrace, renderWhatIf, whatIfSummary, renderReconciliation, yearLabel, renderGuide, renderSummary
 } from '../../public/js/view.js';
 
 const regime = (over) => ({
@@ -132,4 +132,45 @@ test('year labels name the Act, and the assessment year only where there is one'
     yearLabel({ year: '2026-27', law: 'Income-tax Act, 2025', assessmentYear: null }),
     'Tax Year 2026-27, Income-tax Act, 2025',
   );
+});
+
+test('renderSummary shows money as rupees, text as text, and escapes everything', () => {
+  const html = renderSummary({
+    income_year: '2025-26', form: 'ITR-1', regime: 'new',
+    warnings: ['Look <script>alert(1)</script>'],
+    blocks: [{ id: 'income', title: 'Income <b>', lines: [
+      { label: 'Salary', key: 'salary_gross', paise: 150_000_000, text: null },
+      { label: 'Note', key: 'note', paise: null, text: 'Not <i>applicable</i>' },
+    ] }],
+  });
+  assert.match(html, /Form to use: ITR-1/);
+  assert.match(html, /₹15,00,000\.00/);
+  assert.doesNotMatch(html, /<script>/);
+  assert.doesNotMatch(html, /<i>/);
+  assert.match(html, /Income &lt;b&gt;/);
+});
+
+test('renderSummary says so when no form fits', () => {
+  const html = renderSummary({ income_year: '2025-26', form: null, regime: 'new', warnings: [], blocks: [] });
+  assert.match(html, /No form from this tool fits/);
+});
+
+test('renderGuide shows notices first, numbers the steps, and escapes text', () => {
+  const html = renderGuide({
+    form: 'ITR-1', income_year: '2025-26', manual_link: 'https://example.org/m?a=1&b=2',
+    manual_date_read: '2026-12-13', notices: ['Not tax advice.', 'You file.'],
+    steps: [
+      { title: 'Open <b>it</b>', screen: 'Home', instruction: 'Go.', check: 'Seen.', fields: [] },
+      { title: 'Fill', screen: 'Income', instruction: 'Type.', check: 'Matches.',
+        fields: [{ portal_label: 'Salary', key: 'salary_gross', value: 'Rs 1.00' }] },
+    ],
+  });
+  assert.ok(html.indexOf('Not tax advice.') < html.indexOf('Step 1'));
+  assert.match(html, /Step 2: Fill/);
+  assert.match(html, /Open &lt;b&gt;it&lt;\/b&gt;/);
+  assert.match(html, /a=1&amp;b=2/);
+});
+
+test('renderGuide explains when there is no guide', () => {
+  assert.match(renderGuide(null), /no filing guide yet/);
 });
