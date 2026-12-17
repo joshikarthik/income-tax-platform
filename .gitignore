@@ -238,3 +238,4 @@ web/public/js/documents.js
 web/tests/e2e/screenshot.png
 
 firebase/public/
+firebase/.firebase/
